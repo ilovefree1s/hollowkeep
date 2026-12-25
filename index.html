@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hollowkeep</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#150b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hollowkeep">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="Hollowkeep is a dark medieval role-playing game played in the browser. Walk a pixel-art world as a Knight, sneak past or fight monsters you can see on the map, pick locks and search ruins, with every attack, lock and sneak decided by a d20 roll. Turn-based fights with learned moves, HP and MP, levels, and gear with trade-offs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Kreon:wght@400;600;700&display=swap" rel="stylesheet">
@@ -942,7 +950,7 @@ $('#sneak').onclick=()=>{sneak=!sneak;$('#sneak').setAttribute('aria-pressed',sn
 $('#bLog').onclick=()=>{if(mode==='world'&&!busy)hold(logSheet)};
 $('#bGear').onclick=()=>{if(mode==='world'&&!busy)hold(gearSheet)};
 /* ---------- menus ---------- */
-const VERSION='V.008';$('#ver').textContent=VERSION;
+const VERSION='V.009';$('#ver').textContent=VERSION;
 const applySet=()=>{try{localStorage.setItem('hk-set',JSON.stringify(SET))}catch(e){}if(AU){const t=AU.c.currentTime;AU.mus.gain.setTargetAtTime(volM(),t,.04);AU.fx.gain.setTargetAtTime(volS(),t,.04)}$('#pad').style.visibility=SET.pad?'':'hidden'};
 const sheet=(title,body,back)=>new Promise(res=>{const m=$('#menu');m.className='';m.innerHTML='<div class="sheet" role="dialog" aria-label="'+title+'"><h2>'+title+'</h2>'+body+'<button class="opt pri" data-x="" style="margin-top:20px"><b>'+(back||'Back')+'</b></button></div>';m.onclick=e=>{const b=e.target.closest('[data-x]');if(b||e.target===m){m.className='hide';m.innerHTML='';sfx.tick();res(b?b.dataset.x:'')}};m.querySelector('.sheet').scrollTop=0});
 const seg=(k,o)=>'<div class="seg" data-k="'+k+'">'+o.map(a=>'<button data-v="'+a[1]+'" aria-pressed="'+(SET[k]===a[1])+'">'+a[0]+'</button>').join('')+'</div>';

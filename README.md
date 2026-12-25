@@ -1,6 +1,6 @@
 # Hollowkeep
 
-**Version V.008** (set in `src/index.src.html`, goes up by one with every update)
+**Version V.009** (set in `src/index.src.html`, goes up by one with every update)
 
 A dark medieval RPG that runs in the browser, on a phone or a computer. Walk a pixel art world, see monsters
 before you fight them, and let a d20 decide everything: every attack, lock, sneak and search.
@@ -27,6 +27,7 @@ No installs and no build tools needed. Open `index.html` in a browser.
 | `src/index.src.html` | The game's real source: page, styles and code in one file |
 | `src/masks/` | Where you can walk on each map (128 x 192 squares, stored as hex) |
 | `img/` | The sprites, maps and backgrounds the game loads |
+| `icons/`, `manifest.webmanifest` | The home-screen icon (the knight with the name) and app settings for Add to Home screen |
 | `music/` | The looping songs, built from `art/originals/suno/` with `tools/music/loop.py` |
 | `tools/` | Scripts that cut raw art into sprites and record the music |
 | `art/originals/` | Full-size art as it was generated |
