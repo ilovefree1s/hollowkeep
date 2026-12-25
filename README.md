@@ -1,6 +1,6 @@
 # Hollowkeep
 
-**Version V.001** (set in `src/index.src.html`, goes up by one with every update)
+**Version V.002** (set in `src/index.src.html`, goes up by one with every update)
 
 A dark medieval RPG that runs in the browser, on a phone or a computer. Walk a pixel art world, see monsters
 before you fight them, and let a d20 decide everything: every attack, lock, sneak and search.
