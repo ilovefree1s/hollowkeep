@@ -23,7 +23,8 @@ No installs and no build tools needed. Open `index.html` in a browser.
 | `src/index.src.html` | The game's real source: page, styles and code in one file |
 | `src/masks/` | Where you can walk on each map (128 x 192 squares, stored as hex) |
 | `img/` | The sprites, maps and backgrounds the game loads |
-| `tools/` | The script that cuts raw art into game sprites |
+| `music.js` | The recorded music, built from `tools/music/` |
+| `tools/` | Scripts that cut raw art into sprites and record the music |
 | `art/originals/` | Full-size art as it was generated |
 | `art/requests/` | The art requests written for Codex, in order |
 | `archive/card-game/` | The first version of Hollowkeep, a card battler. Still playable. |
@@ -51,6 +52,7 @@ python3 tools/cut_sprites.py poses art/originals/codex/thief_m_poses.png img/thi
 
 ## Next up
 
+- [ ] Region one: quests and a quest log, group fights, the Hanging Wood, the crypt and the inn
 - [ ] The Red Waste: a desert region with scorpions, mummies, dust wraiths and a sand drake
 - [ ] Akhet the Undying and his tomb
 - [ ] The Black Jungle, the Wreck Sea and the North Pole
