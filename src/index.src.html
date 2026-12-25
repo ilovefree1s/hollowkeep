@@ -230,10 +230,10 @@ const SPAWN={home:{},plains:{w1:{x:455,y:640,r:60,k:'wolf'},w2:{x:600,y:885,r:70
  cave:{d2:{x:600,y:1245,r:60,k:'deserter'},d1:{x:250,y:1160,r:44,k:'deserter'},a1:{x:800,y:1150,r:46,k:'acolyte',p:['deserter',3]},a2:{x:512,y:930,r:36,k:'acolyte'},gorran:{x:512,y:330,r:16,k:'gorran'}}};
 const RESPAWN=['w1','w2','d1','d2','a1','a2','g1','g2','wd','wa','ca1','ca2','c1','c2','gh1','gh2'],respawn=()=>{S.snk={};RESPAWN.forEach(k=>delete S.dead[k])};
 const KINDS={
- wolf:{lv:1,n:'Dire Wolf',drop:['peb',.22],hp:30,ac:12,hit:5,bonus:2,xp:40,gold:9,sn:11,h:98,spr:'wolf',art:'wolf',w:'clamp(165px,45%,320px)',loot:'hide',hi:'springs at you!'},
- alpha:{lv:2,n:'Scarred Dire Wolf',drop:['bone',1],hp:56,ac:13,hit:7,bonus:3,xp:110,gold:25,sn:13,h:128,spr:'wolf',art:'wolf',w:'clamp(195px,53%,390px)',loot:'ring',hi:'springs at you!',tint:1},
- deserter:{lv:3,n:'Deserter',drop:['bone',.22],hp:50,ac:14,hit:7,bonus:3,xp:55,gold:16,sn:12,h:98,spr:'deserter',art:'bandit',w:'clamp(150px,41%,290px)',hi:'raises his axe!'},
- acolyte:{lv:3,n:'Blood Acolyte',drop:['doll',.25],hp:46,ac:12,hit:7,bonus:2,xp:60,gold:14,sn:13,h:104,spr:'acolyte',art:'cult',loot:'bdice',w:'clamp(130px,35%,250px)',hi:'turns, and the staff begins to glow!'},
+ wolf:{lv:1,n:'Dire Wolf',drop:['peb',.22],hp:30,ac:10,hit:5,bonus:2,xp:40,gold:9,sn:11,h:98,spr:'wolf',art:'wolf',w:'clamp(165px,45%,320px)',loot:'hide',hi:'springs at you!'},
+ alpha:{lv:2,n:'Scarred Dire Wolf',drop:['bone',1],hp:56,ac:11,hit:7,bonus:3,xp:110,gold:25,sn:13,h:128,spr:'wolf',art:'wolf',w:'clamp(195px,53%,390px)',loot:'ring',hi:'springs at you!',tint:1},
+ deserter:{lv:3,n:'Deserter',drop:['bone',.22],hp:50,ac:12,hit:7,bonus:3,xp:55,gold:16,sn:12,h:98,spr:'deserter',art:'bandit',w:'clamp(150px,41%,290px)',hi:'raises his axe!'},
+ acolyte:{lv:3,n:'Blood Acolyte',drop:['doll',.25],hp:46,ac:11,hit:7,bonus:2,xp:60,gold:14,sn:13,h:104,spr:'acolyte',art:'cult',loot:'bdice',w:'clamp(130px,35%,250px)',hi:'turns, and the staff begins to glow!'},
  gaunt:{lv:4,n:'Gaunt Wolf',drop:['peb',.35],hp:62,ac:13,hit:8,bonus:5,xp:70,gold:12,sn:14,h:104,spr:'wolf',art:'wolf',w:'clamp(170px,46%,330px)',hi:'comes out of the mist!'},
  fallen:{lv:5,n:'Fallen Knight',drop:['two',1],hp:125,ac:15,hit:9,bonus:6,xp:190,gold:45,sn:16,h:128,spr:'fallen',art:'fallen',w:'clamp(170px,46%,340px)',mini:1,rise:1,loot:'oath',hi:'lifts a sword that has not moved in a hundred years.'},
  ghoul:{lv:4,n:'Crypt Ghoul',drop:['bone',.25],hp:62,ac:13,hit:9,bonus:6,xp:75,gold:10,sn:12,h:104,low:1,spr:'ghoul',art:'ghoul',w:'clamp(175px,48%,340px)',hi:'drops its bone and leaps!'},
@@ -576,7 +576,7 @@ function introTick(){
   const caught=t=>hold(async()=>{sfx.bad();await tell(t);const f=$('#fade');f.style.opacity=1;await sleep(350);S.x=690;S.y=868;S.dir=1;cam.x=S.x;cam.y=S.y;I0.rolled=0;f.style.opacity=0;tip('Tap <b>Sneak</b> before you get close, and stay on the far side of the road.')});
   if(q<74)return void caught('You walk straight into the light. A hand comes at you out of a sleeve, and you run until your chest hurts.');
   if(q<158&&!sneak)return void caught('A boot scrapes on stone. Yours. "Who is there?" The red light swings round, and you drop flat behind the fence until it goes away.');
-  if(q<172&&sneak&&!I0.rolled)return void hold(async()=>{if(!F('introll')){S.flags.introll=1;await tell('Sneaking past someone is a roll, like everything that can go wrong. You need the number on the card or more.')}const z=await roll({who:'Stay out of the light',mods:[['Dexterity',st('dex')]],dc:7,ok:'Nobody looks up',no:'A stone rolls'});if(z.win){I0.rolled=1;tip('They have not seen you. Keep going south.')}else{I0.rolled=1;await tell('A stone rolls under your foot. One hood turns, and stares right at you. The thunder saves you. He shrugs and turns back.');tip('That was close. Keep going south.')}});
+  if(q<172&&sneak&&!I0.rolled)return void hold(async()=>{if(!F('introll')){S.flags.introll=1;await tell('Sneaking past someone is a roll, like everything that can go wrong. You need the number on the card or more.')}const z=await roll({who:'Stay out of the light',nofate:1,mods:[['Dexterity',st('dex')]],dc:7,ok:'Nobody looks up',no:'A stone rolls'});if(z.win){I0.rolled=1;tip('They have not seen you. Keep going south.')}else{I0.rolled=1;await tell('A stone rolls under your foot. One hood turns, and stares right at you. The thunder saves you. He shrugs and turns back.');tip('That was close. Keep going south.')}});
   if(S.y>1052&&I0.rolled)return void hold(async()=>{I0.cam=[HOOD[0]+70,HOOD[1]+60];await sleep(700);await tell('You look back once. Sela is looking straight at you.');await tell('She does not call out. She shakes her head, very slightly. Go.');const g=I0.act.slice(0,3);g.forEach(a=>{a.dir=3});for(let i=0;i<34&&!FAST;i++){g.forEach((a,j)=>{a.y-=2.4;a.x+=.7;if(!a.one)a.fr=((a.fr||0)+.2)%4;a.al=1-i/34});I0.red[1]-=2.4;I0.red[0]+=.7;await sleep(28)}I0.act=I0.act.slice(3);I0.red=null;I0.cam=null;S.intro=3;if(sneak)$('#sneak').click();introUI();tip('There is a fire by the south road, and somebody lying next to it.')});
 }
 async function kneel(){
@@ -805,7 +805,7 @@ const PAIR={hp:.6,dmg:.95,xp:.75};
 async function fight(f,adv){
   mode='battle';$('#area').style.opacity=0;const two=!!f.P,E=[FOE(f),...(two?[FOE({k:f.P})]:[])],e=E[0];if(f.tut)Object.assign(e,{hp:17,soft:.6,xp:10,gold:0,loot:null,drop:null,hi:'comes out of the rain, low and fast!'});if(two&&f.pn)E.forEach((q,i)=>{q.n=f.pn[i];q.T='The '+q.n;q.t='the '+q.n});
   B={foes:E,i:0,get e(){return this.foes[this.i]},adv,f,guard:0,down:0,hex:0,seen:[],next:[],held:0,pocketed:0,perk:{}};MS.forEach(k=>Object.defineProperty(B,k,{get(){return this.e[k]},set(v){this.e[k]=v}}));
-  if(f.tut)B.fix=[15,6];
+  if(f.tut)B.fix=[15,4];
   for(const q of E){MS.forEach(k=>q[k]=0);q.hp=q.max=Math.round(q.hp*(two?PAIR.hp:1)*(1+(q.boss?.45:.4)*S.bench.length));q.bonus+=S.bench.length;if(two){q.soft=PAIR.dmg;q.xp=Math.round(q.xp*PAIR.xp);q.gold=Math.round(q.gold*PAIR.xp)}}
   $('#stage').classList.toggle('pair',two);$('#stage').classList.toggle('tall',two&&E[1].spr!=='wolf'&&!E[1].low);$('#efig2').className='fig'+(two?'':' hide');if(two){const q=E[1],g=$('#efig2');g.querySelector('img').src='img/'+q.art+'.webp';g.querySelector('img').alt=q.n;g.style.setProperty('--w',q.w)}
   if(e.boss&&S.flags.accused==='help')e.hp=Math.round(e.max*.75);party().forEach(h=>POSES.forEach(p=>poseImg(h,p)));$('#stage').style.backgroundImage=(f.tut?'linear-gradient(rgba(20,14,66,.7),rgba(20,12,50,.6)),':'')+'url(img/'+(MAPS[S.map].bg||'bg_plains.webp')+')';$('#stage').classList.toggle('wet',!!f.tut);$('#efig img').src='img/'+e.art+'.webp';$('#efig img').alt=e.n;$('#efig').style.setProperty('--w',e.w);S.focus=0;
@@ -942,7 +942,7 @@ $('#sneak').onclick=()=>{sneak=!sneak;$('#sneak').setAttribute('aria-pressed',sn
 $('#bLog').onclick=()=>{if(mode==='world'&&!busy)hold(logSheet)};
 $('#bGear').onclick=()=>{if(mode==='world'&&!busy)hold(gearSheet)};
 /* ---------- menus ---------- */
-const VERSION='V.007';$('#ver').textContent=VERSION;
+const VERSION='V.008';$('#ver').textContent=VERSION;
 const applySet=()=>{try{localStorage.setItem('hk-set',JSON.stringify(SET))}catch(e){}if(AU){const t=AU.c.currentTime;AU.mus.gain.setTargetAtTime(volM(),t,.04);AU.fx.gain.setTargetAtTime(volS(),t,.04)}$('#pad').style.visibility=SET.pad?'':'hidden'};
 const sheet=(title,body,back)=>new Promise(res=>{const m=$('#menu');m.className='';m.innerHTML='<div class="sheet" role="dialog" aria-label="'+title+'"><h2>'+title+'</h2>'+body+'<button class="opt pri" data-x="" style="margin-top:20px"><b>'+(back||'Back')+'</b></button></div>';m.onclick=e=>{const b=e.target.closest('[data-x]');if(b||e.target===m){m.className='hide';m.innerHTML='';sfx.tick();res(b?b.dataset.x:'')}};m.querySelector('.sheet').scrollTop=0});
 const seg=(k,o)=>'<div class="seg" data-k="'+k+'">'+o.map(a=>'<button data-v="'+a[1]+'" aria-pressed="'+(SET[k]===a[1])+'">'+a[0]+'</button>').join('')+'</div>';
