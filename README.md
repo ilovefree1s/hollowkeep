@@ -9,7 +9,8 @@ No installs and no build tools needed. Open `index.html` in a browser.
 
 ## What's in the game
 
-- **Three areas:** the Ashen Plains, the town of Cinderwick, and the Butcher's Hole (a cave with the first boss, Gorran).
+- **Six areas:** the Ashen Plains, Cinderwick, the Last Candle Inn, the Hanging Wood, the crypt, and the Butcher's Hole with the first boss, Gorran.
+- **Five quests** with clues to find in any order, and an ending you choose.
 - **Turn-based fights** with moves, HP and MP. New moves come from leveling up, trainers and bosses.
 - **Bend the dice:** spend Fate to nudge, reroll or flip a roll. Pocket a number and use it later, even on the enemy.
 - **A party of heroes:** a Knight, a Thief, and a Blood Wizard or Witch. One fights at a time and you swap mid-fight.
@@ -23,7 +24,7 @@ No installs and no build tools needed. Open `index.html` in a browser.
 | `src/index.src.html` | The game's real source: page, styles and code in one file |
 | `src/masks/` | Where you can walk on each map (128 x 192 squares, stored as hex) |
 | `img/` | The sprites, maps and backgrounds the game loads |
-| `music.js` | The recorded music, built from `tools/music/` |
+| `music/` | The looping songs, built from `art/originals/suno/` with `tools/music/loop.py` |
 | `tools/` | Scripts that cut raw art into sprites and record the music |
 | `art/originals/` | Full-size art as it was generated |
 | `art/requests/` | The art requests written for Codex, in order |
@@ -52,9 +53,9 @@ python3 tools/cut_sprites.py poses art/originals/codex/thief_m_poses.png img/thi
 
 ## Next up
 
-- [ ] Region one: quests and a quest log, group fights, the Hanging Wood, the crypt and the inn
+- [ ] Region one: new monsters, townsfolk art and fights against two enemies
 - [ ] The Red Waste: a desert region with scorpions, mummies, dust wraiths and a sand drake
 - [ ] Akhet the Undying and his tomb
 - [ ] The Black Jungle, the Wreck Sea and the North Pole
 
-Saves are kept in each player's own browser. The art was generated with ChatGPT and Codex, and the code was written with Claude.
+Saves are kept in each player's own browser. The art was generated with ChatGPT and Codex, the music with Suno, and the code was written with Claude.
