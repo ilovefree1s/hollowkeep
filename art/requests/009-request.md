@@ -1,6 +1,6 @@
 # Hollowkeep art request 009: monsters and people for the wood and the crypt
 
-Request 008 was excellent. Make 8 images and save each finished PNG into the "done" folder with the
+Request 008 was excellent. Make 10 images and save each finished PNG into the "done" folder with the
 exact file name given. References are in "requests" unless a line says "done".
 
 Rules for every image: no text, labels, borders, watermark or grid lines. Transparent background, no
@@ -37,6 +37,21 @@ size in every frame, feet on the same line within each row.
    knight in pale blue, helmet under his arm.
 8. npc_wood_portraits.png: head and shoulders portraits of the same six people in the same 3 by 2
    order, painted like done/npc_portraits.png, plain very dark background filling each square cell.
+
+
+## Title screen (9 and 10)
+Detailed painted key art, NOT pixel art, in the style of ref_battle_plains.png. References:
+done/knight_f_poses.png, done/thief_m_poses.png, done/witch_f_poses.png (the heroes), and
+ref_gorran.png (the shadow). A knight, a thief and a blood witch stand on a ridge with their backs
+three-quarters to us, looking down at a burning village and the distant black castle of Hollowkeep on
+a mountain under a blood-red moon. In the smoke above it all, the huge faint shape of Gorran and his
+hammer. Dramatic, grim, rich detail, embers in the air. No text or logo, I will add the title.
+
+9. title_tall.png: portrait 2:3, 1024 x 1536, for phones. Sky and smoke with nothing important in the
+   top quarter (the title goes there). Heroes in the middle. Dark, simple ground in the bottom third
+   (the menu buttons go there).
+10. title_wide.png: landscape 3:2, 1536 x 1024, the same scene for computers. Heroes on the right,
+   dark and simple on the left third where the menu goes.
 
 ---
 Shortcuts from the user: **zz** means art (the newest file in "requests"). **xx** means music (read
