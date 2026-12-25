@@ -1,6 +1,6 @@
 # Hollowkeep
 
-**Version V.003** (set in `src/index.src.html`, goes up by one with every update)
+**Version V.004** (set in `src/index.src.html`, goes up by one with every update)
 
 A dark medieval RPG that runs in the browser, on a phone or a computer. Walk a pixel art world, see monsters
 before you fight them, and let a d20 decide everything: every attack, lock, sneak and search.
@@ -15,6 +15,7 @@ No installs and no build tools needed. Open `index.html` in a browser.
 - **Five quests** with clues to find in any order, and an ending you choose.
 - **Turn-based fights** with moves, HP and MP. New moves come from leveling up, trainers and bosses.
 - **Dice trinkets:** pebbles, Bone Dice, coins and Hex Dolls can fix a bad roll, one for each roll, and then they are gone. Buy or find them.
+- **Builds:** 2 stat points and 1 skill point per hero every level, three skill paths for each hero, and six moves to pick for each fight.
 - **A party of heroes:** a Knight, a Thief, and a Blood Wizard or Witch. One fights at a time and you swap mid-fight.
 - **Gear with trade-offs**, and charms that change how your dice behave.
 
