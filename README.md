@@ -1,6 +1,6 @@
 # Hollowkeep
 
-**Version V.002** (set in `src/index.src.html`, goes up by one with every update)
+**Version V.003** (set in `src/index.src.html`, goes up by one with every update)
 
 A dark medieval RPG that runs in the browser, on a phone or a computer. Walk a pixel art world, see monsters
 before you fight them, and let a d20 decide everything: every attack, lock, sneak and search.
@@ -55,7 +55,7 @@ python3 tools/cut_sprites.py poses art/originals/codex/thief_m_poses.png img/thi
 
 ## Next up
 
-- [ ] Region one: new monsters, townsfolk art and fights against two enemies
+- [ ] Region one: new monsters and townsfolk art
 - [ ] The Red Waste: a desert region with scorpions, mummies, dust wraiths and a sand drake
 - [ ] Akhet the Undying and his tomb
 - [ ] The Black Jungle, the Wreck Sea and the North Pole
