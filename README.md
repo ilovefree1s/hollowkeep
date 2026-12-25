@@ -1,6 +1,6 @@
 # Hollowkeep
 
-**Version V.004** (set in `src/index.src.html`, goes up by one with every update)
+**Version V.005** (set in `src/index.src.html`, goes up by one with every update)
 
 A dark medieval RPG that runs in the browser, on a phone or a computer. Walk a pixel art world, see monsters
 before you fight them, and let a d20 decide everything: every attack, lock, sneak and search.
@@ -12,7 +12,7 @@ No installs and no build tools needed. Open `index.html` in a browser.
 ## What's in the game
 
 - **Six areas:** the Ashen Plains, Cinderwick, the Last Candle Inn, the Hanging Wood, the crypt, and the Butcher's Hole with the first boss, Gorran.
-- **Five quests** with clues to find in any order, and an ending you choose.
+- **Eight quests** with clues to find in any order, and an ending you choose.
 - **Turn-based fights** with moves, HP and MP. New moves come from leveling up, trainers and bosses.
 - **Dice trinkets:** pebbles, Bone Dice, coins and Hex Dolls can fix a bad roll, one for each roll, and then they are gone. Buy or find them.
 - **Builds:** 2 stat points and 1 skill point per hero every level, three skill paths for each hero, and six moves to pick for each fight.
@@ -56,7 +56,6 @@ python3 tools/cut_sprites.py poses art/originals/codex/thief_m_poses.png img/thi
 
 ## Next up
 
-- [ ] Region one: new monsters and townsfolk art
 - [ ] The Red Waste: a desert region with scorpions, mummies, dust wraiths and a sand drake
 - [ ] Akhet the Undying and his tomb
 - [ ] The Black Jungle, the Wreck Sea and the North Pole
