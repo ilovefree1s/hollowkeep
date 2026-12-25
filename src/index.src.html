@@ -87,6 +87,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .picking #tHero{opacity:0}#tHero{transition:opacity .3s}
 @media (min-width:900px){#title{background-size:cover;background-position:50% 30%}#title:before{background:linear-gradient(90deg,rgba(21,11,20,.93) 12%,rgba(21,11,20,.45) 48%,rgba(21,11,20,0) 75%),linear-gradient(transparent 62%,var(--ink) 100%)}#title h1{left:7vw;right:auto;top:15vh}#tMenu{left:calc(7vw + 180px);bottom:auto;top:calc(15vh + 118px)}#tHero{left:71%;bottom:3vh;height:74vh;width:min(54vw,820px)}#tHero:after{inset:80% -20% -5%}}
 @media (max-height:560px){#title h1{top:14px;left:5vw;right:auto;font-size:44px}#title{background-size:cover}#tMenu{left:auto;right:5vw;transform:none;bottom:auto;top:14px;max-height:calc(100vh - 28px);gap:6px}#tMenu button{min-height:42px;font-size:16px}#tHero{left:26%;bottom:0;height:70vh;width:50vw}}
+#ver{position:absolute;right:12px;bottom:calc(5px + env(safe-area-inset-bottom));font-size:13px;color:var(--dim)}
 #menu{position:fixed;inset:0;z-index:50;background:rgba(12,5,11,.78);display:grid;place-items:center;padding:16px 14px}
 #menu .sheet{max-height:88vh}#menu h2{font-size:24px;margin-bottom:12px}#menu h3{margin-top:20px}
 .sl{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin:12px 0 2px;font-weight:600}.sl output{color:var(--gold)}
@@ -106,7 +107,7 @@ input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:0;b
 <div id="acts" class="hide"><button id="sneak" aria-pressed="false">Sneak</button><button id="act">Look</button></div>
 <div id="toast" style="opacity:0" role="status"></div>
 <div id="battle" class="hide"><div id="stage"><canvas id="fxc"></canvas><button id="bBat" aria-label="Menu">☰</button><div class="plate" id="hpl"></div><div class="plate" id="epl"></div><div class="fig" id="hfig"><img alt="Knight"></div><div class="fig" id="efig"><img alt="Dire Wolf" src="img/wolf.webp"></div></div><div id="cmd"><div id="say" role="status"></div><div id="mv"></div></div></div>
-<div id="title"><canvas id="tEmb"></canvas><div id="tHero"><img src="img/thief_m_front.webp" alt=""><img src="img/witch_front.webp" alt=""><img src="img/knight_m_front.webp" alt=""></div><h1>Hollowkeep</h1><div id="tMenu"></div></div>
+<div id="title"><canvas id="tEmb"></canvas><div id="tHero"><img src="img/thief_m_front.webp" alt=""><img src="img/witch_front.webp" alt=""><img src="img/knight_m_front.webp" alt=""></div><h1>Hollowkeep</h1><div id="tMenu"></div><div id="ver"></div></div>
 <div id="menu" class="hide"></div>
 <div id="area"></div><div id="ov"></div><div id="fade"></div><div id="dice" class="hide"></div>
 <script src="sfx/dice.js" async></script>
@@ -721,6 +722,7 @@ $('#sneak').onclick=()=>{sneak=!sneak;$('#sneak').setAttribute('aria-pressed',sn
 $('#bLog').onclick=()=>{if(mode==='world'&&!busy)hold(logSheet)};
 $('#bGear').onclick=()=>{if(mode==='world'&&!busy)hold(gearSheet)};
 /* ---------- menus ---------- */
+const VERSION='V.001';$('#ver').textContent=VERSION;
 const applySet=()=>{try{localStorage.setItem('hk-set',JSON.stringify(SET))}catch(e){}if(AU){const t=AU.c.currentTime;AU.mus.gain.setTargetAtTime(volM(),t,.04);AU.fx.gain.setTargetAtTime(volS(),t,.04)}$('#pad').style.visibility=SET.pad?'':'hidden'};
 const sheet=(title,body,back)=>new Promise(res=>{const m=$('#menu');m.className='';m.innerHTML='<div class="sheet" role="dialog" aria-label="'+title+'"><h2>'+title+'</h2>'+body+'<button class="opt pri" data-x="" style="margin-top:20px"><b>'+(back||'Back')+'</b></button></div>';m.onclick=e=>{const b=e.target.closest('[data-x]');if(b||e.target===m){m.className='hide';m.innerHTML='';sfx.tick();res(b?b.dataset.x:'')}};m.querySelector('.sheet').scrollTop=0});
 const seg=(k,o)=>'<div class="seg" data-k="'+k+'">'+o.map(a=>'<button data-v="'+a[1]+'" aria-pressed="'+(SET[k]===a[1])+'">'+a[0]+'</button>').join('')+'</div>';
