@@ -122,6 +122,7 @@ input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:0;b
 #pad,#acts{transition:opacity .25s}.cut #pad,.cut #acts,.cut #tip,.cut #bMenu,.cut #vit{opacity:0;pointer-events:none}
 #stage.wet:before{content:"";position:absolute;inset:-40% -20%;z-index:1;pointer-events:none;opacity:.5;background:repeating-linear-gradient(101deg,transparent 0 23px,rgba(180,195,240,.35) 23px 24px,transparent 24px 41px);-webkit-mask:repeating-linear-gradient(0deg,#000 0 26px,transparent 26px 74px);mask:repeating-linear-gradient(0deg,#000 0 26px,transparent 26px 74px);animation:rain .32s linear infinite}@keyframes rain{to{transform:translate(-14px,74px)}}@media (prefers-reduced-motion:reduce){#stage.wet:before{animation:none}}
 .intro #vit,.intro #bGear,.intro #bLog,.intro #sneak{visibility:hidden}.intro.armed #vit,.intro.creep #sneak{visibility:visible}
+.mv u{text-decoration:none;font-weight:700;color:var(--gold);margin-right:3px}
 </style>
 </head>
 <body>
@@ -146,9 +147,9 @@ const mkGrid=h=>{const g=new Uint8Array(GW*GH);for(let y=0;y<GH;y++)for(let x=0;
 const GEAR={
  sword:{n:'Worn Longsword',c:'k',s:'weapon',v:6,t:'Plain and honest. No bonus, no penalty.'},
  axe:{n:"Headsman's Axe",c:'k',s:'weapon',v:50,hit:-2,dmg:5,t:'Heavy and slow, but it ruins what it hits.'},
- dagger:{n:"Duelist's Dagger",c:'kt',s:'weapon',v:40,hit:3,dmg:-2,crit:19,t:'Rarely misses. Crits on 19 and 20.'},
+ dagger:{n:"Duelist's Dagger",c:'kt',s:'weapon',v:40,hit:3,dmg:-2,crit:19,t:'Steady in the hand. Crits on 19 and 20.'},
  plate:{n:'Black Plate',c:'k',s:'armor',v:50,ac:16,sneak:-3,t:'Hard to hurt, impossible to hide.'},
- hide:{n:'Wolfhide Cloak',s:'armor',v:24,ac:14,sneak:4,hit:1,t:'Light and quiet. It leaves you easier to hit.'},
+ hide:{n:'Wolfhide Cloak',s:'armor',v:24,ac:14,sneak:4,hit:1,t:'Light and quiet. It leaves you easier to hurt.'},
  maul:{n:'Bell-Ringer Maul',c:'k',s:'weapon',hit:-1,dmg:3,stun:4,v:60,t:'Shield Bash is far harder to shake off.'},
  scout:{n:'Scout Leathers',s:'armor',ac:15,sneak:2,v:45,t:'A fair middle ground between steel and silence.'},
  tower:{n:'Tower Plate',c:'k',s:'armor',ac:18,hit:-2,sneak:-6,v:90,t:'A walking wall. Everyone hears it coming.'},
@@ -158,7 +159,7 @@ const GEAR={
  knot:{n:"Scavenger\'s Knot",s:'charm',find:1,v:65,t:'Monsters drop dice trinkets twice as often.'},
  bdice:{n:"Butcher's Dice",s:'charm',boom:1,v:100,t:'A damage die that lands on its highest number rolls again and adds up.'},
  loaded:{n:'Loaded Die',s:'charm',crit:18,fumble:2,v:70,t:'Crits on 18 and up, but a natural 2 is an automatic miss too.'},
- ember:{n:'Ember Charm',s:'charm',low:3,v:60,t:'+3 to hit while you are at half health or less.'},
+ ember:{n:'Ember Charm',s:'charm',low:3,v:60,t:'+3 to attack rolls while you are at half health or less.'},
  mallet:{n:"Gorran's Mallet",c:'k',s:'weapon',hit:-2,dmg:6,leech:3,v:140,t:'It is still hungry. Every hit gives you back 3 HP.'},
  knives:{n:'Pair of Knives',s:'weapon',c:'t',v:6,t:'Light, quick and paid for by somebody else.'},
  fangs:{n:'Viper Fangs',s:'weapon',c:'t',hit:1,dmg:2,v:65,t:'Curved, thin and very sharp.'},
@@ -171,7 +172,7 @@ const GEAR={
  tooth:{n:'Wolf Tooth',s:'charm',sneak:2,dmg:1,v:55,t:'The Huntress says it keeps you quiet.'},
  shackle:{n:'Gallows Chain',s:'charm',dmg:3,sneak:-3,v:90,t:'Heavy, cold, and it rattles.'},
  nail:{n:"Tam's Lucky Nail",s:'charm',ac:1,dmg:1,v:50,t:'Bent, rusty, and he swears by it.'},
- lamp:{n:'Lamp of the Low Flame',s:'charm',spark:1,v:80,t:'Your first attack in every fight gets +3 to hit.'},
+ lamp:{n:'Lamp of the Low Flame',s:'charm',spark:1,v:80,t:'Your first attack in every fight gets +3 to attack rolls.'},
  marked:{n:'Marked Dice',s:'charm',pock:1,v:80,t:'You can pocket one more number in a fight.'},
  star:{n:'Cinder Star',s:'charm',star:1,v:150,t:'Once a fight, your first natural 1 becomes a natural 20.'},
  ring:{n:'Blood Ring',s:'charm',v:60,dmg:3,ac:-2,t:'It drinks from every wound, yours included.'},
@@ -184,25 +185,25 @@ const MOVES={
  drink:{c:'b',n:'Drink Deep',mp:3,lv:1,atk:1,die:[1,8],sip:1,note:', heals you as much',d:'1d8 damage, and you heal that much'},
  venom:{c:'t',n:'Venom',mp:3,lv:1,atk:1,die:[1,6],ven:1,note:', then 5 a turn for 3 turns',d:'1d6 damage, then 5 a turn for 3 turns'},
  backstab:{c:'t',n:'Backstab',mp:4,lv:2,atk:1,die:[2,8],back:1,note:', doubled if it is poisoned or stunned',d:'2d8 damage, doubled if the foe is poisoned, stunned, or you have advantage'},
- boil:{c:'b',n:'Boil',mp:5,lv:2,atk:1,cl:1,die:[3,6],hit:3,d:'3d6 damage, +3 to hit. Half of it hits a second enemy'},
+ boil:{c:'b',n:'Boil',mp:5,lv:2,atk:1,cl:1,die:[3,6],hit:3,d:'3d6 damage, +3 to attack rolls. Half of it hits a second enemy'},
  flurry:{c:'t',n:'Flurry',mp:4,lv:3,atk:1,die:[1,6],hits:2,note:', two attacks',d:'Two attacks, 1d6 damage each'},
  commune:{c:'b',n:'Red Communion',mp:6,lv:4,d:'Heal every standing hero 2d8 + 4'},
  slash:{c:'k',n:'Slash',mp:0,lv:1,atk:1,die:[1,8],d:'1d8 damage'},
  guard:{c:'k',n:'Guard',mp:0,lv:1,d:'+4 AC, +3 MP'},
  bash:{c:'k',n:'Shield Bash',mp:3,lv:1,atk:1,die:[1,6],d:'1d6 + 3 damage, may stun'},
- power:{c:'k',n:'Power Strike',mp:4,lv:2,atk:1,cl:1,die:[3,8],hit:-2,d:'3d8 + 3 damage, −2 to hit. Half of it hits a second enemy'},
+ power:{c:'k',n:'Power Strike',mp:4,lv:2,atk:1,cl:1,die:[3,8],hit:-2,d:'3d8 + 3 damage, −2 to attack rolls. Half of it hits a second enemy'},
  wind:{c:'k',n:'Second Wind',mp:5,lv:3,d:'Heal 2d8 + 4'},
  sunder:{c:'k',n:'Sunder',mp:4,lv:4,atk:1,die:[1,8],d:'1d8 damage, and −2 AC to the foe for the rest of the fight'},
- butcher:{n:"Butcher's Swing",mp:7,boss:1,atk:1,cl:1,die:[4,10],hit:-3,d:'4d10 damage, −3 to hit. Half of it hits a second enemy'},
- lance:{c:'b',n:'Blood Lance',mp:5,lv:5,atk:1,die:[2,10],hit:2,d:'2d10 damage, +2 to hit'},
+ butcher:{n:"Butcher's Swing",mp:7,boss:1,atk:1,cl:1,die:[4,10],hit:-3,d:'4d10 damage, −3 to attack rolls. Half of it hits a second enemy'},
+ lance:{c:'b',n:'Blood Lance',mp:5,lv:5,atk:1,die:[2,10],hit:2,d:'2d10 damage, +2 to attack rolls'},
  exs:{c:'b',n:'Exsanguinate',mp:8,lv:6,atk:1,die:[4,8],d:'4d8 damage'},
  ham:{c:'t',n:'Hamstring',mp:4,lv:5,atk:1,die:[1,8],wk:1,note:', and it hits 30% softer',d:'1d8 damage, and the monster deals 30% less for the rest of the fight'},
  storm3:{c:'t',n:'Knife Storm',mp:7,lv:6,atk:1,die:[1,8],hits:3,note:', three attacks',d:'Three attacks, 1d8 damage each'},
- breakg:{c:'k',n:'Break Guard',mp:5,lv:5,atk:1,die:[2,8],hit:4,d:'2d8 damage, +4 to hit'},
+ breakg:{c:'k',n:'Break Guard',mp:5,lv:5,atk:1,die:[2,8],hit:4,d:'2d8 damage, +4 to attack rolls'},
  onsl:{c:'k',n:'Onslaught',mp:7,lv:6,atk:1,die:[1,8],hits:3,note:', three attacks',d:'Three attacks, 1d8 damage each'},
  cleave:{sk:1,n:'Great Cleave',mp:4,atk:1,cl:2,die:[2,8],d:'2d8 damage to every enemy'},
  execute:{sk:1,n:'Execute',mp:6,atk:1,exe:1,die:[3,8],note:', doubled below a third of its HP',d:'3d8 damage, doubled if the monster is below a third of its HP'},
- rally:{sk:1,n:'Rally',mp:4,d:'Every standing hero recovers 1d8 + 3 HP, and your next attack gets +3 to hit'},
+ rally:{sk:1,n:'Rally',mp:4,d:'Every standing hero recovers 1d8 + 3 HP, and your next attack gets +3'},
  mark:{sk:1,n:'Death Mark',mp:5,d:'The next hit on this monster is a critical hit'},
  dbl:{sk:1,n:'Double or Nothing',mp:4,atk:1,dbl:1,die:[2,8],note:'. Even number: doubled. Odd: halved',d:'2d8 damage. If the die shows an even number it is doubled. If odd, it is halved'},
  vanish:{sk:1,n:'Vanish',mp:5,d:'+8 AC until your next turn, and that attack rolls two dice'},
@@ -212,26 +213,26 @@ const MOVES={
  doom:{sk:1,n:'Doom',mp:6,d:'After three of its turns, the monster takes 5d10 damage'},
  oathst:{boss:1,n:'Oathstrike',mp:4,atk:1,die:[2,8],edge:4,note:', crits 4 lower',d:'2d8 damage. Crits on 16 and up'},
  jinx:{c:'kb',n:'Jinx',mp:3,lv:3,d:'Foe\'s next attack rolls two dice, keeps the worst'},
- allin:{n:'All In',mp:5,cost:45,atk:1,all:1,die:[1,10],d:'Double damage. Miss, and you take 1d10'},
+ allin:{n:'All In',mp:5,cost:45,atk:1,all:1,die:[1,10],d:'Double damage. On a weak hit or a miss, you take 1d10'},
  bones:{n:'Read the Bones',mp:2,cost:30,d:'See your next three rolls. Does not use your turn'},
  feint:{n:'Feint',mp:2,cost:25,d:'Next attack rolls two dice'},
- riposte:{n:'Riposte',mp:3,cost:40,d:'+2 AC, strike back if it misses'}};
+ riposte:{n:'Riposte',mp:3,cost:40,d:'+2 AC, and you strike back if its hit is weak or misses'}};
 const XP=[0,60,180,400,760,1300];
 // skill trees: three paths for each hero, learned from the top down. g adds to gear bonuses
 const TREE={knight:[['Guardian','wall','answer','iron','last'],['Executioner','heavy','cleave','keen','execute'],['Warlord','rally','drill','captain','lead']],
  thief:[['Assassin','keen','deepv','cold','mark'],['Trickster','quick','loadt','deepp','dbl'],['Shadow','soft','slip','ambush','vanish']],
  blood:[['Blood Mage','heavy','deepb','rstorm','burst'],['Leech','thirst','thick','cup','feast'],['Hexer','eye','wither','unlucky','doom']]};
-const SK={wall:{n:'Shield Wall',t:'Guard gives 2 more AC.',g:{guard:2}},answer:{n:'Answer',t:'If you guard and a monster misses, you strike back.'},iron:{n:'Iron Skin',t:'+1 AC, and every hit on you does 2 less damage.',g:{ac:1,soak:2}},last:{n:'Last Stand',t:'Once a fight, a hit that would drop you leaves you at 1 HP.'},
+const SK={wall:{n:'Shield Wall',t:'Guard gives 2 more AC.',g:{guard:2}},answer:{n:'Answer',t:'If you guard and its hit is weak or misses, you strike back.'},iron:{n:'Iron Skin',t:'+1 AC, and every hit on you does 2 less damage.',g:{ac:1,soak:2}},last:{n:'Last Stand',t:'Once a fight, a hit that would drop you leaves you at 1 HP.'},
  heavy:{n:'Heavy Hands',t:'+2 damage with every attack.',g:{dmg:2}},keen:{n:'Keen Edge',t:'You crit on 1 number lower.',g:{edge:1}},
- drill:{n:'Drilled',t:'Once a fight, swapping heroes does not use your turn. Works for the whole party.'},captain:{n:'Captain',t:'Every hero in the party gets +1 to hit.'},lead:{n:'Follow Me',t:'A hero who swaps in rolls two dice on the next attack. Works for the whole party.'},
+ drill:{n:'Drilled',t:'Once a fight, swapping heroes does not use your turn. Works for the whole party.'},captain:{n:'Captain',t:'Every hero in the party gets +1 to attack rolls.'},lead:{n:'Follow Me',t:'A hero who swaps in rolls two dice on the next attack. Works for the whole party.'},
  deepv:{n:'Deep Venom',t:'Your venom does 8 a turn instead of 5.'},cold:{n:'Cold Blood',t:'+4 damage to a monster that is poisoned, stunned or caught off guard.'},
  quick:{n:'Quick Fingers',t:'You can use Sleight of hand twice a fight.'},loadt:{n:'Loaded Throw',t:'Your d20 can not come up lower than 4.',g:{floor:4}},deepp:{n:'Deep Pockets',t:'You can pocket one more number in a fight.',g:{pock:1}},
  soft:{n:'Soft Step',t:'+3 to sneak and +2 to pick locks.',g:{sneak:3,lock:2}},slip:{n:'Slippery',t:'+1 AC, and +5 when you run away.',g:{ac:1,flee:5}},ambush:{n:'Ambush',t:'Your first attack on a monster you caught off guard does double damage.'},
  deepb:{n:'Open Vein',t:'Bleeding for a roll adds 5 instead of 3.'},burst:{n:'Bursting Blood',t:'A damage die that rolls its highest number is rolled again and added.',g:{boom:1}},
  thirst:{n:'Thirst',t:'You heal 2 HP every time you hit.',g:{leech:2}},thick:{n:'Thick Blood',t:'+10 HP.'},cup:{n:'Shared Cup',t:'When an attack heals you, the rest of the party heals half as much.'},
- eye:{n:'Evil Eye',t:'Monsters get −1 to hit you.'},unlucky:{n:'Bad Luck',t:'Once a fight, you can make a monster throw again when it hits you.'}};
+ eye:{n:'Evil Eye',t:'Monsters get −1 on every attack against you.'},unlucky:{n:'Bad Luck',t:'Once a fight, you can make a monster throw again when it hits you well.'}};
 const skn=k=>SK[k]?SK[k].n:MOVES[k].n,skt=k=>SK[k]?SK[k].t:'New move, '+MOVES[k].mp+' MP. '+MOVES[k].d+'.';
-const STAT={str:['Strength',{knight:'+1 to hit',x:''},'break doors, stay standing'],dex:['Dexterity',{thief:'+1 to hit',x:''},'sneak, pick locks, go first'],wit:['Wits',{blood:'+1 to hit',x:''},'talk, search, resist hexes'],tou:['Toughness',{x:''},'+5 HP']};
+const STAT={str:['Strength',{knight:'+1 to attack rolls',x:''},'break doors, stay standing'],dex:['Dexterity',{thief:'+1 to attack rolls',x:''},'sneak, pick locks, go first'],wit:['Wits',{blood:'+1 to attack rolls',x:''},'talk, search, resist hexes'],tou:['Toughness',{x:''},'+5 HP']};
 const SPAWN={home:{},plains:{w1:{x:455,y:640,r:60,k:'wolf'},w2:{x:600,y:885,r:70,k:'wolf',p:['wolf',2,'Lead Wolf','Pack Wolf']},w3:{x:845,y:262,r:26,k:'alpha'}},town:{},inn:{},
  wood:{g1:{x:420,y:1240,r:60,k:'gaunt'},wd:{x:512,y:960,r:60,k:'deserter',p:['acolyte',4]},g2:{x:512,y:640,r:44,k:'gaunt',p:['gaunt',4,'Gaunt Leader','Gaunt Wolf']},wa:{x:516,y:300,r:20,k:'acolyte'},c1:{x:250,y:1265,r:40,k:'crow'},c2:{x:675,y:845,r:34,k:'crow',p:['crow',5,'Old Crow','Young Crow']}},
  crypt:{ca1:{x:512,y:1010,r:60,k:'acolyte'},ca2:{x:795,y:930,r:36,k:'ghoul',p:['ghoul',5,'Old Ghoul','Young Ghoul']},gh1:{x:250,y:1085,r:50,k:'ghoul'},gh2:{x:290,y:460,r:40,k:'ghoul'},fallen:{x:512,y:450,r:30,k:'fallen'}},
@@ -249,10 +250,10 @@ const KINDS={
  wight:{lv:6,n:'Gallows Wight',drop:['two',1],hp:190,ac:15,hit:10,bonus:8,xp:200,gold:50,sn:16,h:124,spr:'wight',art:'wight',w:'clamp(180px,49%,350px)',mini:1,loot:'shackle',hi:'turns around. There is nothing in the hood but two lights.'},
  gorran:{lv:6,n:'Gorran the Butcher',T:'Gorran',t:'Gorran',hp:260,ac:15,hit:10,bonus:8,xp:250,gold:80,sn:17,h:138,spr:'gorran',art:'warlord',w:'clamp(200px,54%,400px)',boss:1,hi:'stands up from his throne. The floor shakes.'}};
 const FOE=f=>{const k=KINDS[f.k||(f.big?'alpha':'wolf')];return{T:'The '+k.n,t:'the '+k.n,...k,max:k.hp}};
-const TK={peb:{n:'Lucky Pebble',b:'Pebble +2',v:8,max:5,t:'Adds 2 to a die you just rolled.'},bone:{n:'Bone Die',b:'Bone Die: reroll',v:15,max:3,t:'Throw the die again. You keep the new number.'},two:{n:'Two-Faced Coin',v:40,max:1,t:'Turns a low die over. A 3 becomes an 18.'},doll:{n:'Hex Doll',b:'Hex Doll: make it reroll',v:25,max:2,t:'Makes an enemy throw again when it hits you.'}};
+const TK={peb:{n:'Lucky Pebble',b:'Pebble +2',v:8,max:5,t:'Adds 2 to a die you just rolled.'},bone:{n:'Bone Die',b:'Bone Die: reroll',v:15,max:3,t:'Throw the die again. You keep the new number.'},two:{n:'Two-Faced Coin',v:40,max:1,t:'Turns a low die over. A 3 becomes an 18.'},doll:{n:'Hex Doll',b:'Hex Doll: make it reroll',v:25,max:2,t:'Makes an enemy throw again when it hits you well.'}};
 const addTk=(k,n=1)=>{const m=Math.min(n,TK[k].max-S.tk[k]);S.tk[k]+=m;return m},pockets=()=>(S.pouch?1:0)+(S.cls==='thief'?1:0)+G('pock');
-const CLS={knight:{L:'k',n:()=>'Knight',hp:31,hpl:5,mp:9,mpl:3,str:3,dex:2,wit:2,hs:'str',base:2,hit:'Strength',perk:'Second effort: reroll one miss. You need to rest before you can do it again.'},
- thief:{L:'t',n:()=>'Thief',hp:25,hpl:4,mp:10,mpl:3,str:1,dex:5,wit:3,hs:'dex',base:1,hit:'Dexterity',perk:'Two tricks, each once a fight. Sleight of hand: throw a miss again with two dice and keep the best. Pocket: keep a number and use it later.',gear:{weapon:'knives',armor:'leathers',charm:null}},
+const CLS={knight:{L:'k',n:()=>'Knight',hp:31,hpl:5,mp:9,mpl:3,str:3,dex:2,wit:2,hs:'str',base:2,hit:'Strength',perk:'Second effort: reroll one weak hit, miss or failed roll. You need to rest before you can do it again.'},
+ thief:{L:'t',n:()=>'Thief',hp:25,hpl:4,mp:10,mpl:3,str:1,dex:5,wit:3,hs:'dex',base:1,hit:'Dexterity',perk:'Two tricks, each once a fight. Sleight of hand: throw a weak hit or a miss again with two dice and keep the best. Pocket: keep a number and use it later.',gear:{weapon:'knives',armor:'leathers',charm:null}},
  blood:{L:'b',n:h=>h.sex==='f'?'Blood Witch':'Blood Wizard',hp:23,hpl:4,mp:14,mpl:4,str:0,dex:2,wit:5,hs:'wit',base:1,hit:'Wits',perk:'Bleed: once a fight, pay 6 HP to add 3 to a roll.',gear:{weapon:'vial',armor:'robes',charm:null}}};
 const HK=['cls','sex','hp','mp','gear','learned','pt','sk','bar','no'],nm=h=>CLS[h.cls].n(h),art=h=>h.cls==='blood'?(h.sex==='f'?'witch_f':'wizard_m'):h.cls+'_'+h.sex,party=()=>[S,...S.bench],LT={k:'Knight',t:'Thief',b:'Blood'};
 const mhOf=h=>CLS[h.cls].hp+CLS[h.cls].hpl*S.lvl+S.perm.hp+5*(h.pt.tou||0)+(h.sk.thick?10:0),mmOf=h=>CLS[h.cls].mp+CLS[h.cls].mpl*S.lvl,healAll=(f=1)=>party().forEach(h=>{h.hp=Math.max(h.hp,Math.ceil(mhOf(h)*f));h.mp=Math.max(h.mp,Math.ceil(mmOf(h)*f))});
@@ -269,7 +270,11 @@ const edge=()=>S.fx[S.gear.weapon],fxLine=i=>S.fx[i]?'<small style="color:'+EDGE
 const maxhp=()=>mhOf(S),maxmp=()=>mmOf(S),ac=()=>G('ac'),critAt=()=>Math.min(20,...Object.values(S.gear).map(i=>i&&GEAR[i].crit||20))-G('edge')-(edge()==='star'?2:0);
 const hitMods=m=>[[CLS[S.cls].hit,st(CLS[S.cls].hs)],['Training',CLS[S.cls].base],['Captain',any('captain')?1:0],['Gear',G('hit')],['Move',m&&m.hit||0],['Focus',S.focus],['Lamp',B&&!B.lit&&G('spark')?3:0],['Ember Charm',S.hp<=maxhp()/2?G('low'):0],['Hexed',B&&B.hex?-2:0]].filter(a=>a[1]);
 const sum=a=>a.reduce((t,m)=>t+m[1],0),judge=(v,mod,dc,crit,fum,hero,atk)=>{if(hero)v=Math.max(v,G('floor'));const coin=hero&&G('coin')?(v%2?3:-1):0,total=v+mod+coin,c=v>=crit||!!(hero&&atk&&B&&(G('twin')&&B.seen.includes(v)||G('num')===v)),fumble=!c&&v<=fum;return{v,coin,total,crit:c,fumble,win:!fumble&&(c||total>=dc)}},
+ tierOf=(J,dc,hero)=>J.crit?4:J.fumble?0:J.total-dc>=(hero?10:9)?3:J.total-dc>=(hero?3:0)?2:1,
  odds=(mod,dc,adv,atk)=>{mod+=blessed();let n=0;for(let v=1;v<=20;v++)n+=judge(v,mod,dc,atk?critAt():20,atk&&G('fumble')||1,1,atk).win;let p=n/20;if(adv)p=1-(1-p)**2;return Math.min(99,Math.round(p*100))};
+const POW=[0,.5,1,1.5,1.5],FOEPOW=[0,.5,1,1.4,1.2],FOEDMG=.88,TN=['Miss','Weak hit','Solid hit','Heavy hit!','Critical hit!'],FN=['Missed you','Glancing blow','You are hit','Heavy hit','Critical hit!'];
+// what a move does on average, for its button
+const about=m=>{const mod=sum(hitMods(m))+(B.down?-3:0)+blessed(),dc=eac(),crit=critAt()-(m.edge||0),x=m.die[0]*(m.die[1]+1)/2,b=3+G('dmg'),t=[];for(let v=1;v<=20;v++){const J=judge(v,mod,dc,crit,G('fumble')||1,1,1);t.push(POW[tierOf(J,dc,1)]*((J.crit?2:1)*x+b))}let n=0;if(B.adv)for(let i=0;i<20;i++)for(let j=0;j<20;j++)n+=t[Math.max(i,j)]/400;else n=t.reduce((a,c)=>a+c,0)/20;if(m.all||m.back&&(B.adv||B.ven||B.stun))n*=2;if(m.exe&&B.e.hp<=B.e.max/3)n*=2;if(m.dbl)n*=1.25;return Math.max(1,Math.round(n*(m.hits||1)))};
 /* ---------- sound ---------- */
 const volM=()=>1.33*(SET.mus/100)**1.5,volS=()=>3.35*(SET.sfx/100)**1.5;
 const hz=m=>440*2**((m-69)/12);
@@ -361,25 +366,26 @@ async function roll(o){ // o: who, mods, dc, vs, foe, adv, dis, crit, fum, atk, 
   if(hero&&B&&nat===1&&G('star')&&!B.star&&!o.nofate){B.star=1;nat=20;dice=two?[a,20]:[20];note='Cinder Star'}
   const el=$('#dice'),spin=async(vals)=>{
     el.className=mode==='battle'?'low':'';
-    el.innerHTML='<div class="dbox"><div class="who">'+o.who+'</div><div class="need">'+(o.adv?'Advantage: best of two dice. ':o.dis?'Jinxed: worst of two dice. ':'')+'Needs '+o.dc+' '+(o.vs||'')+'</div><div class="dies'+(vals.length>1?' two':'')+'">'+vals.map(()=>'<div class="die spin'+(o.foe?' foe':'')+'">'+dieSVG(o.foe)+'<b></b></div>').join('')+'</div><div class="math"></div><div class="mods"></div><div class="verdict"></div><div class="bend"></div></div>';
+    el.innerHTML='<div class="dbox"><div class="who">'+o.who+'</div><div class="need">'+(o.adv?'Advantage: best of two dice. ':o.dis?'Jinxed: worst of two dice. ':'')+(o.pow?(o.foe?'Solid hit on '+Math.max(2,o.dc-mod)+' or more':'Solid hit on '+Math.max(2,o.dc+3-mod)+', heavy on '+Math.max(2,o.dc+10-mod)):'Needs '+o.dc)+'</div><div class="dies'+(vals.length>1?' two':'')+'">'+vals.map(()=>'<div class="die spin'+(o.foe?' foe':'')+'">'+dieSVG(o.foe)+'<b></b></div>').join('')+'</div><div class="math"></div><div class="mods"></div><div class="verdict"></div><div class="bend"></div></div>';
     const ds=[...el.querySelectorAll('.die')];let sk=false;skip=()=>{sk=true};
     const hush=shake(),N=o.foe?9:12;let gone=0;const go=()=>{if(!gone){gone=1;hush();toss(vals.length>1)}};for(let i=0;i<N&&!sk;i++){if(i===N-4)go();ds.forEach(q=>q.lastChild.textContent=d(20));await sleep(36+i*7)}go();
     ds.forEach((q,i)=>{q.classList.remove('spin');q.lastChild.textContent=vals[i];if(vals.length>1&&(vals[i]!==nat||i&&vals[0]===vals[1]))q.classList.add('lose')});skip=null};
-  const show=()=>{const good=J.win===hero;el.querySelector('.math').innerHTML=J.v+(mod+J.coin<0?' − ':' + ')+Math.abs(mod+J.coin)+' = <b>'+J.total+'</b>';
+  const fine=()=>o.pow?(hero?J.tier>1:J.tier<2):J.win===hero;
+  const show=()=>{const good=fine();el.querySelector('.math').innerHTML=J.v+(mod+J.coin<0?' − ':' + ')+Math.abs(mod+J.coin)+' = <b>'+J.total+'</b>';
     el.querySelector('.mods').textContent=[...(J.v!==nat?['Gauntlet: '+nat+' becomes '+J.v]:[]),...o.mods.map(m=>m[0]+' '+sgn(m[1])),...(J.coin?['Coin '+sgn(J.coin)]:[]),...(note?[note]:[])].join(', ');
-    const v=el.querySelector('.verdict');v.textContent=J.crit?(o.critT||'Natural '+J.v+'!'):J.fumble?'Natural '+J.v:J.win?(o.ok||'Success'):(o.no||'Failed');v.style.color=J.crit&&hero?'var(--gold)':good?'var(--good)':'#ff8f80';good?sfx.good():sfx.bad()};
+    const v=el.querySelector('.verdict');v.textContent=o.pow?(hero?TN:FN)[J.tier]:J.crit?(o.critT||'Natural '+J.v+'!'):J.fumble?'Natural '+J.v:J.win?(o.ok||'Success'):(o.no||'Failed');v.style.color=hero&&(J.crit||J.tier===3)?'var(--gold)':hero&&J.tier===1?'var(--bone)':good?'var(--good)':'#ff8f80';good?sfx.good():J.tier===1?sfx.tick():sfx.bad()};
   if(!FAST)await spin(dice);
   for(;;){
-    J=judge(nat,mod,o.dc,o.crit||20,o.fum||1,hero,o.atk);if(!FAST)show();
-    const c=[],T=S.tk;if(used);else if(hero&&!o.nofate&&!J.crit){
-      if(!J.win&&S.cls==='thief'&&B&&(B.perk.thief||0)<(has('quick')?2:1))c.push(['sleight','Sleight of hand','Trick']);if(!J.win&&S.cls==='knight'&&!S.tired)c.push(['effort','Second effort','Until rest']);if(!J.win&&S.cls==='blood'&&B&&!B.perk.blood&&S.hp>6&&nat<20)c.push(['bleed','Bleed: +'+(has('deepb')?5:3),'6 HP']);
-      if(T.peb&&nat<20&&(!J.win||nat+2>=(o.crit||20)))c.push(['peb',J.win?'Pebble: crit':TK.peb.b,'×'+T.peb]);if(T.bone&&!J.win)c.push(['bone',TK.bone.b,'×'+T.bone]);if(T.two&&nat<11&&!J.win)c.push(['two','Coin: flip to '+(21-nat),'×'+T.two]);
-      if(B&&B.held>nat)c.push(['use','Use your '+B.held,'Pocket']);if(B&&!B.held&&B.pocketed<pockets())c.push(['pocket','Pocket this '+nat,'']);
-    }else if(!hero&&J.win){if(B&&B.held&&!judge(B.held,mod,o.dc,20,1,false).win)c.push(['use','Swap in your '+B.held,'Pocket']);if(B&&has('unlucky')&&!B.perk.unlucky)c.push(['unl','Bad Luck: reroll it','Skill']);if(T.doll)c.push(['doll',TK.doll.b,'×'+T.doll])}
+    const at=v=>{const q=judge(v,mod,o.dc,o.crit||20,o.fum||1,hero,o.atk);if(o.pow){q.tier=tierOf(q,o.dc,hero);q.win=q.tier>0}return q};J=at(nat);if(!FAST)show();
+    const c=[],T=S.tk,low=o.pow?J.tier<2:!J.win,up=v=>!o.pow||at(v).tier>J.tier;if(used);else if(hero&&!o.nofate&&!J.crit){
+      if(low&&S.cls==='thief'&&B&&(B.perk.thief||0)<(has('quick')?2:1))c.push(['sleight','Sleight of hand','Trick']);if(low&&S.cls==='knight'&&!S.tired)c.push(['effort','Second effort','Until rest']);if(low&&S.cls==='blood'&&B&&!B.perk.blood&&S.hp>6&&nat<20&&up(Math.min(20,nat+(has('deepb')?5:3))))c.push(['bleed','Bleed: +'+(has('deepb')?5:3),'6 HP']);
+      if(T.peb&&nat<20&&(o.pow?up(Math.min(20,nat+2)):!J.win))c.push(['peb',o.pow?'Pebble: '+TN[at(Math.min(20,nat+2)).tier].replace('!','').toLowerCase():TK.peb.b,'×'+T.peb]);if(T.bone&&low)c.push(['bone',TK.bone.b,'×'+T.bone]);if(T.two&&nat<11&&low&&up(21-nat))c.push(['two','Coin: flip to '+(21-nat),'×'+T.two]);
+      if(B&&B.held>nat&&up(B.held))c.push(['use','Use your '+B.held,'Pocket']);if(B&&!B.held&&B.pocketed<pockets())c.push(['pocket','Pocket this '+nat,'']);
+    }else if(!hero&&(o.pow?J.tier>1:J.win)){if(B&&B.held&&(o.pow?at(B.held).tier<J.tier:!judge(B.held,mod,o.dc,20,1,false).win))c.push(['use','Swap in your '+B.held,'Pocket']);if(B&&has('unlucky')&&!B.perk.unlucky)c.push(['unl','Bad Luck: reroll it','Skill']);if(T.doll)c.push(['doll',TK.doll.b,'×'+T.doll])}
     let k='ok';
     if(FAST)k=c.length&&POL?POL(c.map(q=>q[0]),J,o,nat):'ok';
     else if(!c.length)await Promise.race([sleep(o.foe?850:1100),new Promise(q=>skip=q)]);
-    else{const w=el.querySelector('.bend'),good=J.win===hero;w.innerHTML=c.map(q=>'<button data-k="'+q[0]+'"'+(q[0]==='pocket'?' title="Keep this number for later and roll again"':'')+'>'+q[1]+(q[2]?'<i>'+q[2]+'</i>':'')+'</button>').join('')+'<button class="keep'+(good?' auto':'')+'" data-k="ok">'+(good?'Take it':hero?'Accept':'Take the hit')+'</button>';
+    else{const w=el.querySelector('.bend'),good=fine();w.innerHTML=c.map(q=>'<button data-k="'+q[0]+'"'+(q[0]==='pocket'?' title="Keep this number for later and roll again"':'')+'>'+q[1]+(q[2]?'<i>'+q[2]+'</i>':'')+'</button>').join('')+'<button class="keep'+(good?' auto':'')+'" data-k="ok">'+(good?'Take it':hero?'Accept':'Take the hit')+'</button>';
       k=await new Promise(q=>{w.onclick=e=>{const t=e.target.closest('[data-k]');if(t)q(t.dataset.k)};if(good)setTimeout(()=>q('ok'),3000)});w.innerHTML='';w.onclick=null}
     if(k==='ok')break;
     used=1;if(!FAST&&k!=='pocket')sfx.fate();if(T[k]!==undefined)T[k]--;const was=nat;
@@ -394,17 +400,17 @@ async function roll(o){ // o: who, mods, dc, vs, foe, adv, dis, crit, fum, atk, 
   }
   if(hero&&o.atk&&B)B.seen.push(J.v);
   el.className='hide';if(B)plates();
-  return{nat:J.v,total:J.total,crit:J.crit&&J.win,fumble:J.fumble,win:J.win};
+  return{tier:J.tier,nat:J.v,total:J.total,crit:J.crit&&J.win,fumble:J.fumble,win:J.win};
 }
 let POL=null;
 $('#dice').addEventListener('pointerdown',()=>skip&&skip());
 /* ---------- dialogs ---------- */
 function ask(title,body,opts){return new Promise(res=>{const o=$('#ov');o.innerHTML='<div class="veil"><div class="sheet" role="dialog" aria-label="'+title+'"><h2>'+title+'</h2>'+body+opts.map((p,i)=>'<button class="opt'+(p.pri?' pri':'')+'" data-i="'+i+'"'+(p.off?' disabled':'')+'><b>'+p.t+'</b>'+(p.s?'<small>'+p.s+'</small>':'')+'</button>').join('')+'</div></div>';o.onclick=e=>{const b=e.target.closest('[data-i]');if(b){o.innerHTML='';o.onclick=null;res(opts[b.dataset.i].v)}}})}
 let toT;function toast(t,ms){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(toT);toT=setTimeout(()=>e.style.opacity=0,ms||2600)}
-const tags=(g,u)=>[g.hit&&[g.hit,'to hit'],(g.dmg||u)&&[(g.dmg||0)+(u||0),'damage'],g.s==='armor'?['AC',g.ac]:g.ac&&[g.ac,'AC'],g.sneak&&[g.sneak,'sneak'],g.lock&&[g.lock,'locks'],g.c&&['only',[...g.c].map(l=>LT[l]).join(' or ')+' only']].filter(Boolean).map(a=>a[0]==='only'?'<span>'+a[1]+'</span>':a[0]==='AC'?'<span>AC '+a[1]+'</span>':'<span class="'+(a[0]>0?'up':'dn')+'">'+sgn(a[0])+' '+a[1]+'</span>').join(', ')||(g.s==='charm'||g.crit||g.twin?'<span style="color:#cfa8ff">Bends the dice</span>':'<span>No bonus</span>');
+const tags=(g,u)=>[g.hit&&[g.hit,'to attacks'],(g.dmg||u)&&[(g.dmg||0)+(u||0),'damage'],g.s==='armor'?['AC',g.ac]:g.ac&&[g.ac,'AC'],g.sneak&&[g.sneak,'sneak'],g.lock&&[g.lock,'locks'],g.c&&['only',[...g.c].map(l=>LT[l]).join(' or ')+' only']].filter(Boolean).map(a=>a[0]==='only'?'<span>'+a[1]+'</span>':a[0]==='AC'?'<span>AC '+a[1]+'</span>':'<span class="'+(a[0]>0?'up':'dn')+'">'+sgn(a[0])+' '+a[1]+'</span>').join(', ')||(g.s==='charm'||g.crit||g.twin?'<span style="color:#cfa8ff">Bends the dice</span>':'<span>No bonus</span>');
 function gearSheet(){return new Promise(res=>{const o=$('#ov');const draw=()=>{let h='<div class="veil"><div class="sheet" role="dialog" aria-label="Party"><h2>'+(S.bench.length?'Party':nm(S))+', level '+S.lvl+'</h2>';
   if(S.bench.length)h+='<div class="tabs">'+party().map((p,i)=>'<button data-t="'+(i-1)+'"'+(i?'':' class="on"')+(p.hp>0?'':' disabled')+'><i style="background-image:url(img/walk_'+art(p)+'.webp)"></i><span><b>'+nm(p)+'</b>'+(p.hp>0?p.hp+'/'+mhOf(p)+' HP':'Down')+(i?'':', leading')+'</span></button>').join('')+'</div>';
-  h+='<button class="opt'+(ptLeft(S)+skLeft(S)>0?' pri':'')+'" data-bd="1"><b>Stats, skills and moves</b><small>'+(ptLeft(S)+skLeft(S)>0?[ptLeft(S)>0&&ptLeft(S)+' stat points',skLeft(S)>0&&skLeft(S)+' skill point'+(skLeft(S)>1?'s':'')].filter(Boolean).join(' and ')+' to spend':'Everything is spent')+'</small></button><p class="perk">'+CLS[S.cls].perk+'</p>'+(blessed()?'<p>Blessed: +'+S.bless.n+' on your next '+S.bless.left+' rolls.</p>':'')+'<div class="sum"><div><b>'+sgn(sum(hitMods())-S.focus)+'</b>to hit</div><div><b>'+sgn(3+G('dmg'))+'</b>damage</div><div><b>'+ac()+'</b>armor</div><div><b>'+sgn(st('dex')+G('sneak'))+'</b>sneak</div></div><p class="stl">Strength '+sgn(st('str'))+', Dexterity '+sgn(st('dex'))+', Wits '+sgn(st('wit'))+'</p>';
+  h+='<button class="opt'+(ptLeft(S)+skLeft(S)>0?' pri':'')+'" data-bd="1"><b>Stats, skills and moves</b><small>'+(ptLeft(S)+skLeft(S)>0?[ptLeft(S)>0&&ptLeft(S)+' stat points',skLeft(S)>0&&skLeft(S)+' skill point'+(skLeft(S)>1?'s':'')].filter(Boolean).join(' and ')+' to spend':'Everything is spent')+'</small></button><p class="perk">'+CLS[S.cls].perk+'</p>'+(blessed()?'<p>Blessed: +'+S.bless.n+' on your next '+S.bless.left+' rolls.</p>':'')+'<div class="sum"><div><b>'+sgn(sum(hitMods())-S.focus)+'</b>attack</div><div><b>'+sgn(3+G('dmg'))+'</b>damage</div><div><b>'+ac()+'</b>armor</div><div><b>'+sgn(st('dex')+G('sneak'))+'</b>sneak</div></div><p class="stl">Strength '+sgn(st('str'))+', Dexterity '+sgn(st('dex'))+', Wits '+sgn(st('wit'))+'</p>';
   for(const s of['weapon','armor','charm']){const own=S.own.filter(i=>GEAR[i].s===s&&canWear(i));h+='<h3>'+(s==='charm'?'Charms, wear up to two':s[0].toUpperCase()+s.slice(1))+'</h3>'+(own.length?own.map(i=>{const w=wearer(i),me=w===S;return '<button class="opt'+(me?' eq':'')+'" data-g="'+i+'"'+(w&&!me?' disabled':'')+'>'+(w?'<em>'+(me?'Worn':'On '+nm(w))+'</em>':'')+'<b>'+GEAR[i].n+'</b><small>'+tags(GEAR[i],S.up[i])+'</small><small>'+GEAR[i].t+'</small>'+fxLine(i)+'</button>'}).join(''):'<small style="color:var(--dim)">Nothing yet</small>')}
   h+='<h3>Moves you carry</h3><p class="stl">'+carried().map(k=>MOVES[k].n).join(', ')+'</p><h3>Bag</h3><button class="opt" data-u="pots"'+(S.pots&&S.hp<maxhp()?'':' disabled')+'><em>×'+S.pots+'</em><b>Healing Potion</b><small>Restores 2d6 + 8 HP</small></button><button class="opt" data-u="manas"'+(S.manas&&S.mp<maxmp()?'':' disabled')+'><em>×'+S.manas+'</em><b>Mana Draught</b><small>Restores 8 MP</small></button><h3>Dice trinkets</h3>'+Object.keys(TK).filter(k=>S.tk[k]).map(k=>'<div class="opt"><em>×'+S.tk[k]+'</em><b>'+TK[k].n+'</b><small>'+TK[k].t+'</small></div>').join('')+(S.pouch?'<div class="opt"><b>Dice Pouch</b><small>Anyone can pocket one number in a fight and use it later.</small></div>':'')+(Object.values(S.tk).some(Boolean)||S.pouch?'<small style="color:var(--dim)">You are offered these after a roll. One for each roll.</small>':'<small style="color:var(--dim)">None. The inn sells them, and monsters drop them.</small>')+'<button class="opt pri" data-x="1"><b>Close</b></button></div></div>';
   const sc=o.querySelector('.sheet'),y=sc?sc.scrollTop:0;o.innerHTML=h;o.querySelector('.sheet').scrollTop=y};draw();
@@ -805,26 +811,26 @@ async function drop(){const e=B.e;$(EF()).classList.add('dead');sfx.good();await
 const known=(h=S)=>Object.keys(MOVES).filter(k=>{const m=MOVES[k];return m.sk?h.sk[k]:m.cost||m.boss?h.learned.includes(k):m.lv<=S.lvl&&(!m.c||m.c.includes(CLS[h.cls].L))});
 const MAXBAR=6,FREE={knight:'slash',thief:'stab',blood:'bolt'};
 const carried=(h=S)=>{const k=known(h);h.bar=h.bar.filter(x=>k.includes(x));if(!h.bar.includes(FREE[h.cls]))h.bar.unshift(FREE[h.cls]);h.bar.length=Math.min(h.bar.length,MAXBAR);for(const x of k)if(h.bar.length<MAXBAR&&!h.bar.includes(x)&&!h.no.includes(x))h.bar.push(x);return h.bar};
-const dmgText=m=>m.atk?m.die[0]+'d'+m.die[1]+sgn(3+G('dmg')).replace('+',' + ').replace('−',' − ')+' damage'+(m.cl&&B&&alive().length>1?(m.cl===2?', hits both':', half to the other'):m.all?', doubled. Miss: take 1d10':m===MOVES.bash?', may stun':m===MOVES.sunder?', −2 AC to foe':(m.ven&&has('deepv')?m.note.replace('5 a','8 a'):m.note||'')):m.d.replace('+4 AC','+'+(4+G('guard'))+' AC');
-function menu(on){$('#mv').innerHTML=carried().map((k,i,a)=>{const m=MOVES[k];return '<button class="mv'+(i===a.length-1&&a.length%2?' wide':'')+'" data-m="'+k+'"'+(on&&S.mp>=m.mp&&!(k==='bones'&&B.next.length)?'':' disabled')+'><b>'+m.n+'<i>'+(m.mp?m.mp+' MP':'Free')+'</i></b><small>'+(m.atk?odds(sum(hitMods(m))+(B.down?-3:0),eac(),B.adv,1)+'% to hit. ':'')+dmgText(m)+'</small></button>'}).join('')+'<div class="uts"><button class="mv util" data-m="bag"'+(on&&S.pots+S.manas?'':' disabled')+'><b>Bag<i>'+(S.pots+S.manas)+'</i></b></button>'+(S.bench.length?'<button class="mv util" data-m="swap"'+(on&&S.bench.some(h=>h.hp>0)?'':' disabled')+'><b>Swap<i>'+S.bench.filter(h=>h.hp>0).length+'</i></b></button>':'')+'<button class="mv util" data-m="run"'+(on?'':' disabled')+'><b>Run<i>'+odds(st('dex')+G('flee'),11)+'%</i></b></button></div>'}
+const dmgText=m=>m.atk?m.die[0]+'d'+m.die[1]+sgn(3+G('dmg')).replace('+',' + ').replace('−',' − ')+' damage'+(m.cl&&B&&alive().length>1?(m.cl===2?', hits both':', half to the other'):m.all?', doubled. Weak or miss: take 1d10':m===MOVES.bash?', may stun':m===MOVES.sunder?', −2 AC to foe':(m.ven&&has('deepv')?m.note.replace('5 a','8 a'):m.note||'')):m.d.replace('+4 AC','+'+(4+G('guard'))+' AC');
+function menu(on){$('#mv').innerHTML=carried().map((k,i,a)=>{const m=MOVES[k];return '<button class="mv'+(i===a.length-1&&a.length%2?' wide':'')+'" data-m="'+k+'"'+(on&&S.mp>=m.mp&&!(k==='bones'&&B.next.length)?'':' disabled')+'><b>'+m.n+'<i>'+(m.mp?m.mp+' MP':'Free')+'</i></b><small>'+(m.atk?'<u>About '+about(m)+'</u> ':'')+dmgText(m)+'</small></button>'}).join('')+'<div class="uts"><button class="mv util" data-m="bag"'+(on&&S.pots+S.manas?'':' disabled')+'><b>Bag<i>'+(S.pots+S.manas)+'</i></b></button>'+(S.bench.length?'<button class="mv util" data-m="swap"'+(on&&S.bench.some(h=>h.hp>0)?'':' disabled')+'><b>Swap<i>'+S.bench.filter(h=>h.hp>0).length+'</i></b></button>':'')+'<button class="mv util" data-m="run"'+(on?'':' disabled')+'><b>Run<i>'+odds(st('dex')+G('flee'),11)+'%</i></b></button></div>'}
 $('#mv').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled&&pick){const p=pick;pick=null;p(b.dataset.m)}};
 async function rises(){const e=B.e;if(!e.rise||B.rose)return false;B.rose=1;await say(e.T+' falls to one knee.',1200);e.hp=Math.round(e.max*.3);B.ven=B.stun=0;sfx.roar();vfx('ring',true,'#9fc4ff',{r:.9,d:.7});vfx('rise',true,['#9fc4ff','#e0ecff'],26);plates();await say('"Nobody told me to stop." He gets up.',1500);return true}
 const PAIR={hp:.6,dmg:.95,xp:.75};
 async function fight(f,adv){
   mode='battle';$('#area').style.opacity=0;const two=!!f.P,E=[FOE(f),...(two?[FOE({k:f.P})]:[])],e=E[0];if(f.tut)Object.assign(e,{hp:17,soft:.6,xp:10,gold:0,loot:null,drop:null,hi:'comes out of the rain, low and fast!'});if(two&&f.pn)E.forEach((q,i)=>{q.n=f.pn[i];q.T='The '+q.n;q.t='the '+q.n});
   B={foes:E,i:0,get e(){return this.foes[this.i]},adv,f,guard:0,down:0,hex:0,seen:[],next:[],held:0,pocketed:0,perk:{}};MS.forEach(k=>Object.defineProperty(B,k,{get(){return this.e[k]},set(v){this.e[k]=v}}));
-  if(f.tut)B.fix=[15,4];
+  if(f.tut)B.fix=[15,6];
   for(const q of E){MS.forEach(k=>q[k]=0);q.hp=q.max=Math.round(q.hp*(two?PAIR.hp:1)*(1+(q.boss?.45:.4)*S.bench.length));q.bonus+=S.bench.length;if(two){q.soft=PAIR.dmg;q.xp=Math.round(q.xp*PAIR.xp);q.gold=Math.round(q.gold*PAIR.xp)}}
   $('#stage').classList.toggle('pair',two);$('#stage').classList.toggle('tall',two&&E[1].spr!=='wolf'&&!E[1].low);$('#efig2').className='fig'+(two?'':' hide');if(two){const q=E[1],g=$('#efig2');g.querySelector('img').src='img/'+q.art+'.webp';g.querySelector('img').alt=q.n;g.style.setProperty('--w',q.w)}
   if(e.boss&&S.flags.accused==='help')e.hp=Math.round(e.max*.75);party().forEach(h=>POSES.forEach(p=>poseImg(h,p)));$('#stage').style.backgroundImage=(f.tut?'linear-gradient(rgba(20,14,66,.7),rgba(20,12,50,.6)),':'')+'url(img/'+(MAPS[S.map].bg||'bg_plains.webp')+')';$('#stage').classList.toggle('wet',!!f.tut);$('#efig img').src='img/'+e.art+'.webp';$('#efig img').alt=e.n;$('#efig').style.setProperty('--w',e.w);S.focus=0;
   $('#efig').className='fig'+(e.tint?' big':'');pose('ready');const fd=$('#fade');sfx.fight();if(!FAST){fd.style.opacity=1;await sleep(320)}$('#battle').classList.remove('hide');plates();menu(false);fd.style.opacity=0;if(!FAST)await sleep(260);e.boss?sfx.roar():e.spr==='wolf'||e.low?sfx.growl():e.mini?sfx.roar():0;
-  if(f.tut){if(!FAST)await ask('Your first fight','<p>Pick a move. Every attack rolls a <b>d20</b> and adds your bonus. Match the wolf\'s <b>AC</b> and you hit.</p><p>If the die lands badly, you still have the <b>Lucky Pebble</b> from the chest. It adds 2, once.</p>',[{t:'Stand over him',v:1,pri:1}])}else if(!S.flags.tut2&&!FAST){S.flags.tut2=1;await ask('When a roll goes bad','<p>You are carrying a <b>Lucky Pebble</b>. When a die lands badly, you can use it to add 2.</p><p>There are other dice trinkets: some throw again, some turn the die over. They get used up, and you can only use one on each roll. Buy them at the inn, or find them on monsters and in chests.</p>',[{t:'Got it',v:1,pri:1}])}
+  if(f.tut){if(!FAST)await ask('Your first fight','<p>Pick a move and roll a <b>d20</b>. The higher you roll, the harder you hit. Only a <b>1</b> misses.</p><p>If you roll low, you still have the <b>Lucky Pebble</b> from the chest. It adds 2, once.</p>',[{t:'Stand over him',v:1,pri:1}])}else if(!S.flags.tut2&&!FAST){S.flags.tut2=1;await ask('When a roll goes bad','<p>You are carrying a <b>Lucky Pebble</b>. When a die lands badly, you can use it to add 2.</p><p>There are other dice trinkets: some throw again, some turn the die over. They get used up, and you can only use one on each roll. Buy them at the inn, or find them on monsters and in chests.</p>',[{t:'Got it',v:1,pri:1}])}
   if(e.boss&&S.flags.accused==='help')await say('An empty ale barrel lies by the throne. He is sweating.',1500);
   let first=true;await say(adv?'You catch '+(two?'them':e.t)+' off guard!':e.T+' '+e.hi+(two?' '+E[1].T+' is right behind.':''),adv?900:two?1500:1100);
   if(!adv)first=(await roll({who:'Who moves first?',mods:[['Dexterity',st('dex')]],dc:11,ok:'You move first',no:e.boss?'He moves first':'Too slow'})).win;
   let end=null;if(!first)end=await foesTurn(true);if(end==='dead')end=await fall();
   while(!end){
-    B.guard=0;B.rip=0;B.vanish=0;plates();menu(true);$('#say').textContent=B.down?'You are on the ground: −3 to hit this turn.':B.wind?'The hammer is over his head. Guard, or stun him!':B.oath?'His oath is '+B.oath+'. Attack with a lower number on the die and he answers.':two&&alive().length>1?'Tap an enemy to choose who to hit.':'What will you do?';
+    B.guard=0;B.rip=0;B.vanish=0;plates();menu(true);$('#say').textContent=B.down?'You are on the ground: −3 on your attack this turn.':B.wind?'The hammer is over his head. Guard, or stun him!':B.oath?'His oath is '+B.oath+'. Attack with a lower number on the die and he answers.':two&&alive().length>1?'Tap an enemy to choose who to hit.':'What will you do?';
     const m=await new Promise(r=>pick=r);menu(false);end=await heroTurn(m);if(end==='again'){end=null;continue}if(end==='dead')end=await fall();if(end)break;
     B.down=0;if(B.hex)B.hex--;end=await foesTurn();if(end==='dead')end=await fall();
   }
@@ -866,11 +872,12 @@ async function heroTurn(k){
 }
 async function swing(k,m){
   const e=B.e,open=B.adv||B.ven||B.stun,una=B.adv&&!B.feint;pose('wind');const mods=hitMods(m);if(B.down)mods.push(['Knocked down',-3]);
-  const r=await roll({who:m.n,mods,dc:eac(),vs:'to hit',atk:1,adv:B.adv,crit:critAt()-(m.edge||0),fum:G('fumble')||1,critT:'Critical hit!',ok:'Hit',no:'Miss'});B.adv=B.feint=false;B.lit=1;
+  const r=await roll({who:m.n,mods,dc:eac(),pow:1,atk:1,adv:B.adv,crit:critAt()-(m.edge||0),fum:G('fumble')||1,});B.adv=B.feint=false;B.lit=1;
   const judged=B.oath&&r.nat<B.oath;B.oath=0;if(judged){const n=8+d(6);S.hp=Math.max(0,S.hp-n);pop(0,'−'+n,'#ff8f80');anim('#hfig','hurt');sfx.crit();vfx('slash',false,{c:'#9fc4ff',c2:'#fff',s:1.4});quake(8);plates();await say('Judged! His blade gets there first. You take '+n+' damage.');if(!S.hp)return'dead'}
   pose('strike',isBolt(k)?760:560);anim('#hfig','lun');if(isBolt(k)){sfx.bolt();await VFX.bolt(true)}else{sfx.slash();await sleep(150)}
-  if(!r.win){sfx.miss();S.focus=Math.min(6,S.focus+2);pop(1,'Miss','#d9c6c8');plates();await say(r.fumble?'You stumble. +2 on the next attack.':'You miss. +2 on the next attack.');if(m.all){const n=d(10);S.hp=Math.max(0,S.hp-n);pop(0,'−'+n,'#ff8f80');anim('#hfig','hurt');sfx.hit();plates();await say('You overreach and take '+n+' damage.');if(!S.hp)return'dead'}return null}
-  if(B.mark){B.mark=0;r.crit=true}S.focus=0;let n=3+G('dmg')+(open&&has('cold')?4:0)+(r.crit&&edge()==='star'?5:0);let boom=0;for(let i=0;i<m.die[0]*(r.crit?2:1);i++){let x=d(m.die[1]);n+=x;while(G('boom')&&x===m.die[1]&&boom<8){boom++;x=d(m.die[1]);n+=x}}if(m.all||m.back&&open)n*=2;if(una&&has('ambush'))n*=2;if(m.exe&&e.hp<=e.max/3)n*=2;if(m.dbl)n=r.nat%2?Math.ceil(n/2):n*2;n=Math.max(1,n);e.hp=Math.max(0,e.hp-n);pop(1,'−'+n,r.crit?'#f0c25c':'#fff');anim(EF(),'hurt');await showHit(k,true,r.crit);plates();await say((r.crit?'Critical! ':'')+m.n+(m.back&&open?' finds the gap and':'')+' deals '+n+' damage.'+(boom?' The dice burst '+(boom>1?boom+' times':'once')+'!':''));
+  if(!r.win){sfx.miss();S.focus=Math.min(6,S.focus+2);pop(1,'Miss','#d9c6c8');plates();await say('A '+r.nat+'. You miss, and get +2 on the next attack.');if(m.all){const n=d(10);S.hp=Math.max(0,S.hp-n);pop(0,'−'+n,'#ff8f80');anim('#hfig','hurt');sfx.hit();plates();await say('You overreach and take '+n+' damage.');if(!S.hp)return'dead'}return null}
+  if(B.mark){B.mark=0;r.crit=true;r.tier=4}S.focus=0;let n=3+G('dmg')+(open&&has('cold')?4:0)+(r.crit&&edge()==='star'?5:0);let boom=0;for(let i=0;i<m.die[0]*(r.crit?2:1);i++){let x=d(m.die[1]);n+=x;while(G('boom')&&x===m.die[1]&&boom<8){boom++;x=d(m.die[1]);n+=x}}n*=POW[r.tier];if(m.all||m.back&&open)n*=2;if(una&&has('ambush'))n*=2;if(m.exe&&e.hp<=e.max/3)n*=2;if(m.dbl)n=r.nat%2?Math.ceil(n/2):n*2;n=Math.max(1,Math.round(n));e.hp=Math.max(0,e.hp-n);pop(1,'−'+n,r.tier>2?'#f0c25c':r.tier<2?'#cbb8c0':'#fff');if(r.tier===3)quake(6);anim(EF(),'hurt');await showHit(k,true,r.crit);plates();await say(['','Weak hit. ','','Heavy hit! ','Critical! '][r.tier]+m.n+(m.back&&open?' finds the gap and':'')+' deals '+n+' damage.'+(boom?' The dice burst '+(boom>1?boom+' times':'once')+'!':''));
+  if(m.all&&r.tier<2){const n=d(10);S.hp=Math.max(0,S.hp-n);pop(0,'−'+n,'#ff8f80');anim('#hfig','hurt');sfx.hit();plates();await say('You overreach and take '+n+' damage.');if(!S.hp&&e.hp)return'dead';S.hp=Math.max(1,S.hp)}
   const lc=G('leech');if(lc&&S.hp<maxhp()){S.hp=Math.min(maxhp(),S.hp+lc);pop(0,'+'+lc,'#8fd08a');plates()}
   if(m.sip&&S.hp<maxhp()){const q=Math.min(n,maxhp()-S.hp);S.hp+=q;if(has('cup'))S.bench.forEach(h=>{if(h.hp>0)h.hp=Math.min(mhOf(h),h.hp+Math.ceil(q/2))});pop(0,'+'+q,'#8fd08a');vfx('rise',false,RED,14,{add:false});sfx.heal();plates()}
   const E=edge();if(e.hp&&E==='venom'&&r.nat>15&&!B.ven){B.ven=3;B.vd=has('deepv')?8:5;sfx.poison();vfx('bubble',true);plates();await say('The Venom Edge bites. '+e.T+' is poisoned.',750)}
@@ -893,17 +900,17 @@ async function foeTurn(){
   if(B.stun){B.wind=0;await say(e.T+' is stunned and loses the turn.');B.stun=0;plates();return null}
   const c=R(100),K=e.spr;
   if(K==='wolf'){
-    if(c<16&&!B.howl){B.howl=1;sfx.growl();vfx('ring',true,'#ff7a50',{d:.6});plates();await say(e.T+' howls. The next attack gets +3 to hit.');return null}
+    if(c<16&&!B.howl){B.howl=1;sfx.growl();vfx('ring',true,'#ff7a50',{d:.6});plates();await say(e.T+' howls. Its next attack gets +3.');return null}
     return c>=74?strike({v:'pounces',die:[1,6],trip:12}):strike({v:'bites',die:[1,8]})}
   if(K==='deserter'){
     if(c<24){B.shield=1;sfx.block();vfx('ring',true,'#dfe0e8',{r:.5});plates();await say(e.T+' tucks in behind his shield. +3 AC until his next turn.');return null}
     return c<46?strike({v:'kicks at your knee',die:[1,4],trip:12}):strike({v:'chops',die:[1,8]})}
   if(K==='acolyte'){
     const o=alive().find(x=>x!==e);if(o&&o.hp<=o.max*.7&&(e.mend||0)<2&&c<55){e.mend=(e.mend||0)+1;const n=Math.min(o.max-o.hp,d(6)+d(6)+2);await say(e.T+' raises the staff over '+o.t+'.',600);o.hp+=n;B.i=1-B.i;pop(1,'+'+n,'#8fd08a');vfx('rise',true,RED,20,{add:false});sfx.heal();B.i=1-B.i;plates();await say(o.T+' recovers '+n+' HP.');return null}
-    if(c<26&&!B.hex){await say(e.T+' whispers your name.',600);const s=await roll({who:'Resist the hex',mods:[['Wits',st('wit')]],dc:13,ok:'You shrug it off',no:'Hexed'});if(!s.win){B.hex=3;sfx.hex();vfx('ring',false,'#b05cff',{d:.7});vfx('rise',false,['#7a3cc0','#c08cff'],16);plates();await say('Your sword arm goes numb. −2 to hit for two turns.')}return null}
+    if(c<26&&!B.hex){await say(e.T+' whispers your name.',600);const s=await roll({who:'Resist the hex',mods:[['Wits',st('wit')]],dc:13,ok:'You shrug it off',no:'Hexed'});if(!s.win){B.hex=3;sfx.hex();vfx('ring',false,'#b05cff',{d:.7});vfx('rise',false,['#7a3cc0','#c08cff'],16);plates();await say('Your sword arm goes numb. −2 on your attacks for two turns.')}return null}
     return c<62?strike({v:'drinks your blood',die:[1,8],drain:1}):strike({v:'hurls a blood bolt',die:[2,6]})}
   if(K==='ghoul'){
-    if(c<28&&!B.hex){const z=await strike({v:'rakes you with grave-cold claws',die:[1,6]});if(z)return z;if(S.hp>0&&B.landed){const s=await roll({who:'Fight off the cold',mods:[['Toughness',2+(S.pt.tou||0)]],dc:13,ok:'You shake it off',no:'Numb'});if(!s.win){B.hex=3;sfx.hex();plates();await say('Your arm goes numb. −2 to hit for two turns.')}}return null}
+    if(c<28&&!B.hex){const z=await strike({v:'rakes you with grave-cold claws',die:[1,6]});if(z)return z;if(S.hp>0&&B.landed){const s=await roll({who:'Fight off the cold',mods:[['Toughness',2+(S.pt.tou||0)]],dc:13,ok:'You shake it off',no:'Numb'});if(!s.win){B.hex=3;sfx.hex();plates();await say('Your arm goes numb. −2 on your attacks for two turns.')}}return null}
     return c<56?strike({v:'bites and swallows',die:[1,8],drain:1}):strike({v:'leaps on you',die:[2,6]})}
   if(K==='crow'){
     if(c<26&&S.gold>5){const z=await strike({v:'snatches at your purse',die:[1,4]});if(z)return z;if(B.landed){const n=Math.min(S.gold,d(6)+d(6));S.gold-=n;B.stole=(B.stole||0)+n;sfx.coin();await say('It has '+n+' of your gold. Kill it to get that back.')}return null}
@@ -925,14 +932,15 @@ async function foeTurn(){
 }
 async function strike(o){
   const e=B.e,mods=[['Skill',e.hit]];if(o.hit)mods.push(['Wind-up',o.hit]);if(B.howl)mods.push(['Enraged',3]);if(has('eye'))mods.push(['Evil Eye',-1]);B.howl=0;await say(e.T+' '+o.v+'!',500);
-  const r=await roll({who:e.T+' '+o.v,foe:1,mods,dis:B.jinx,dc:ac()+B.guard,vs:'to hit you',critT:'Critical hit!',ok:'You are hit',no:'Missed you'});
-  B.landed=r.win;B.jinx=0;anim(EF(),'elun');if(e.spr==='acolyte'){sfx.bolt();await VFX.bolt(false)}else{sfx.slash();await sleep(150)}
-  if(!r.win){pose('block',650);if(o.crush){sfx.smash();vfx('dust',false,34);quake(8)}else{sfx.block();vfx('spark',false,14,'#dfe8ff');vfx('ring',false,'#bcd0ff',{r:.4})}pop(0,'Blocked','#d9c6c8');plates();await say(o.crush?'The hammer cracks the floor beside you.':'You turn it aside.');if(B.rip){pose('strike',560);anim('#hfig','lun');await sleep(150);const n=Math.max(1,d(8)+3+G('dmg'));e.hp=Math.max(0,e.hp-n);pop(1,'−'+n);anim(EF(),'hurt');await showHit('slash',true);plates();await say('Riposte! You strike back for '+n+' damage.');if(!e.hp)return'win'}return null}
-  let n=e.bonus;for(let i=0;i<o.die[0]*(r.crit?2:1);i++)n+=d(o.die[1]);if(e.soft)n*=e.soft;if(B.weak)n*=.7;n=Math.max(1,Math.round(n)-G('soak'));const half=o.crush&&B.guard>=4&&!B.vanish;if(half)n=Math.ceil(n/2);
-  S.hp=Math.max(0,S.hp-n);pose(half?'block':'hit',650);anim('#hfig','hurt');pop(0,'−'+n,'#ff8f80');if(o.crush){sfx.smash();vfx('dust',false,40);vfx('ring',false,'#ffb070',{y:.45,f:.3,r:.9});quake(13)}else if(e.spr==='wolf'||e.low){sfx.hit();vfx('claw',false);quake(4)}else if(e.spr==='acolyte'){sfx.burst();vfx('glow',false,'rgba(255,50,40,.85)')}else{sfx.hit();vfx('slash',false,{c:'#ff6a50',s:e.boss?1.3:1});quake(e.boss?7:4)}vfx('blood',false,r.crit?30:13);if(half){sfx.block();vfx('spark',false,18,'#dfe8ff')}if(o.drain){vfx('rise',true,RED,14,{add:false});e.hp=Math.min(e.max,e.hp+n);pop(1,'+'+n,'#8fd08a')}plates();await say((half?'Your shield takes the worst of it. ':'')+'You take '+n+' damage'+(o.drain?', and the wound feeds '+e.t:'')+'.');
+  const r=await roll({who:e.T+' '+o.v,foe:1,mods,dis:B.jinx,dc:ac()+B.guard,pow:1});
+  B.landed=r.tier>1;const rip=async()=>{if(!B.rip||!S.hp)return null;pose('strike',560);anim('#hfig','lun');await sleep(150);const n=Math.max(1,d(8)+3+G('dmg'));e.hp=Math.max(0,e.hp-n);pop(1,'−'+n);anim(EF(),'hurt');await showHit('slash',true);plates();await say('You strike back for '+n+' damage.');return e.hp?null:'win'};B.jinx=0;anim(EF(),'elun');if(e.spr==='acolyte'){sfx.bolt();await VFX.bolt(false)}else{sfx.slash();await sleep(150)}
+  if(!r.win){pose('block',650);if(o.crush){sfx.smash();vfx('dust',false,34);quake(8)}else{sfx.block();vfx('spark',false,14,'#dfe8ff');vfx('ring',false,'#bcd0ff',{r:.4})}pop(0,'Miss','#d9c6c8');plates();await say(o.crush?'The hammer cracks the floor beside you.':'A 1. It misses you completely.');return rip()}
+  let n=e.bonus;for(let i=0;i<o.die[0]*(r.crit?2:1);i++)n+=d(o.die[1]);n*=FOEDMG*FOEPOW[r.tier];if(e.soft)n*=e.soft;if(B.weak)n*=.7;n=Math.max(1,Math.round(n)-G('soak'));const half=o.crush&&B.guard>=4&&!B.vanish;if(half)n=Math.ceil(n/2);
+  S.hp=Math.max(0,S.hp-n);pose(half||r.tier<2?'block':'hit',650);anim('#hfig','hurt');pop(0,'−'+n,'#ff8f80');if(o.crush){sfx.smash();vfx('dust',false,40);vfx('ring',false,'#ffb070',{y:.45,f:.3,r:.9});quake(13)}else if(e.spr==='wolf'||e.low){sfx.hit();vfx('claw',false);quake(4)}else if(e.spr==='acolyte'){sfx.burst();vfx('glow',false,'rgba(255,50,40,.85)')}else{sfx.hit();vfx('slash',false,{c:'#ff6a50',s:e.boss?1.3:1});quake(e.boss?7:4)}vfx('blood',false,r.crit?30:13);if(half||r.tier<2){sfx.block();vfx('spark',false,18,'#dfe8ff')}if(o.drain){vfx('rise',true,RED,14,{add:false});e.hp=Math.min(e.max,e.hp+n);pop(1,'+'+n,'#8fd08a')}plates();await say((half?'Your shield takes the worst of it. ':r.tier<2?'It glances off your armor. ':r.tier===3?'That one lands hard. ':'')+'You take '+n+' damage'+(o.drain?', and the wound feeds '+e.t:'')+'.');
   if(!S.hp&&S.intro){S.hp=6;plates();await say('It has you. Then the captain\'s hand closes on its leg, and it lets go.',1700)}
   if(!S.hp&&has('last')&&!B.perk.last){B.perk.last=1;S.hp=1;sfx.good();vfx('ring',false,'#ffd870',{r:.9,d:.6});plates();await say('Last Stand! You refuse to fall.',1200)}
   if(!S.hp)return'dead';
+  if(r.tier<2)return rip();
   if(o.trip){const s=await roll({who:'Stay on your feet',mods:[['Strength',st('str')]],dc:o.trip,ok:'You hold',no:'Knocked down'});if(!s.win){B.down=1;plates()}}
   return null;
 }
@@ -950,7 +958,7 @@ $('#sneak').onclick=()=>{sneak=!sneak;$('#sneak').setAttribute('aria-pressed',sn
 $('#bLog').onclick=()=>{if(mode==='world'&&!busy)hold(logSheet)};
 $('#bGear').onclick=()=>{if(mode==='world'&&!busy)hold(gearSheet)};
 /* ---------- menus ---------- */
-const VERSION='V.012';$('#ver').textContent=VERSION;
+const VERSION='V.013';$('#ver').textContent=VERSION;
 const applySet=()=>{try{localStorage.setItem('hk-set',JSON.stringify(SET))}catch(e){}if(AU){const t=AU.c.currentTime;AU.mus.gain.setTargetAtTime(volM(),t,.04);AU.fx.gain.setTargetAtTime(volS(),t,.04)}$('#pad').style.visibility=SET.pad?'':'hidden'};
 const sheet=(title,body,back)=>new Promise(res=>{const m=$('#menu');m.className='';m.innerHTML='<div class="sheet" role="dialog" aria-label="'+title+'"><h2>'+title+'</h2>'+body+'<button class="opt pri" data-x="" style="margin-top:20px"><b>'+(back||'Back')+'</b></button></div>';m.onclick=e=>{const b=e.target.closest('[data-x]');if(b||e.target===m){m.className='hide';m.innerHTML='';sfx.tick();res(b?b.dataset.x:'')}};m.querySelector('.sheet').scrollTop=0});
 const seg=(k,o)=>'<div class="seg" data-k="'+k+'">'+o.map(a=>'<button data-v="'+a[1]+'" aria-pressed="'+(SET[k]===a[1])+'">'+a[0]+'</button>').join('')+'</div>';
@@ -958,7 +966,7 @@ function settings(){const sl=(k,n)=>'<label class="sl"><span>'+n+'</span><output
   const p=sheet('Settings',sl('mus','Music volume')+sl('sfx','Sound effects volume')+'<h3>Fight speed</h3>'+seg('speed',[['Normal',1],['Fast',.6],['Fastest',.3]])+'<h3>Screen shake</h3>'+seg('shake',[['On',1],['Off',0]])+'<h3>Arrow buttons on the map</h3>'+seg('pad',[['Show',1],['Hide',0]])+'<p style="color:var(--dim);font-size:14.5px;margin:6px 0 0">You can always tap the ground to walk.</p>');
   const m=$('#menu');m.oninput=e=>{const i=e.target;if(i.dataset.k){SET[i.dataset.k]=+i.value;i.style.setProperty('--v',i.value+'%');i.parentNode.querySelector('output').textContent=+i.value||'Off';au();applySet()}};m.onchange=e=>{if(e.target.dataset.k==='sfx')sfx.hit()};
   m.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;SET[g.dataset.k]=+b.dataset.v;g.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));applySet();sfx.tick()});return p}
-const howTo=()=>sheet('How to play','<div class="how"><p><b>Walk.</b> Tap the ground, or use the arrows. The orange button lights up when there is something to do. On a computer, use WASD or the arrow keys, and E.</p><p><b>Sneak.</b> Slip past monsters, or hit one that has not seen you to roll two dice and keep the best.</p><p><b>Fight.</b> Every attack rolls a d20. Add your bonus and match the enemy\'s AC to hit. A 20 is a critical hit.</p><p><b>Dice trinkets.</b> Pebbles, Bone Dice and coins can fix a bad roll, one for each roll, and then they are gone. Buy them at the inn or find them. Heroes have a trick or two of their own.</p><p><b>Levels.</b> Fights, quests, clues, locks and sneaking all give XP. Every level gives each hero 2 stat points and 1 skill point. Spend them in the Party menu, and pick the six moves you bring into a fight.</p><p><b>Quests.</b> A gold ! means someone has a job for you. A gold ? means they are waiting to hear from you.</p><p><b>Party.</b> Heroes can join you. Swap them in a fight, and choose who leads in the Party menu. The leader picks the locks.</p><p><b>Saving.</b> The game saves by itself, on this device.</p></div>');
+const howTo=()=>sheet('How to play','<div class="how"><p><b>Walk.</b> Tap the ground, or use the arrows. The orange button lights up when there is something to do. On a computer, use WASD or the arrow keys, and E.</p><p><b>Sneak.</b> Slip past monsters, or hit one that has not seen you to roll two dice and keep the best.</p><p><b>Fight.</b> Every attack rolls a d20, and the higher you roll, the harder you hit: weak, solid, heavy or critical. Only a 1 misses. Your bonuses push you up a step, and a monster\'s AC pushes you down. It is the same when they attack you.</p><p><b>Dice trinkets.</b> Pebbles, Bone Dice and coins can fix a bad roll, one for each roll, and then they are gone. Buy them at the inn or find them. Heroes have a trick or two of their own.</p><p><b>Levels.</b> Fights, quests, clues, locks and sneaking all give XP. Every level gives each hero 2 stat points and 1 skill point. Spend them in the Party menu, and pick the six moves you bring into a fight.</p><p><b>Quests.</b> A gold ! means someone has a job for you. A gold ? means they are waiting to hear from you.</p><p><b>Party.</b> Heroes can join you. Swap them in a fight, and choose who leads in the Party menu. The leader picks the locks.</p><p><b>Saving.</b> The game saves by itself, on this device.</p></div>');
 async function pause(){const w=mode==='world';for(;;){const v=await sheet('Paused','<button class="opt" data-x="set"><b>Settings</b></button><button class="opt" data-x="how"><b>How to play</b></button>'+(w&&S.intro?'<button class="opt" data-x="skip"><b>Skip the opening</b></button>':'')+(w?'<button class="opt" data-x="quit"><b>Save and quit to title</b></button>':''),'Resume');if(v==='set')await settings();else if(v==='how')await howTo();else if(v==='skip'){await endIntro(true);return}else if(v==='quit'){save();tip('');document.body.classList.remove('intro','armed','creep');showTitle();return}else return}}
 $('#bMenu').onclick=()=>{if(mode==='world'&&!busy)hold(pause)};$('#bBat').onclick=e=>{e.stopPropagation();if($('#menu').className==='hide')pause()};
 let SX='m',EMB=[];function titleFx(now){if(mode!=='title')return;requestAnimationFrame(titleFx);const c=$('#tEmb'),w=c.clientWidth,h=c.clientHeight;if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;const g=c.getContext('2d');g.clearRect(0,0,w,h);if(EMB.length<(calm()?0:w>900?70:38))EMB.push({x:Math.random()*w*1.2-w*.1,y:h*(EMB.length<30&&!EMB.warm?Math.random():1.02),v:20+Math.random()*46,p:Math.random()*7,r:.8+Math.random()*2});
