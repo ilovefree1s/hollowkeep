@@ -499,7 +499,7 @@ const THINGS={
  {id:'fire',x:265,y:1172,ux:330,uy:1210,r:88,l:'Rest'},{id:'house',x:752,y:720,ux:752,uy:778,r:62,l:'Search'},{id:'chest',x:742,y:206,ux:782,uy:218,r:62,l:'Open'},
  {id:'cave',x:190,y:230,ux:195,uy:300,r:58,l:'Enter'},{id:'post',x:575,y:1425,ux:545,uy:1430,r:40,l:'Look',hid:1},...FIND.plains],
  town:[{id:'inn',x:277,y:490,ux:277,uy:545,r:58,l:'Enter'},{id:'smith',x:718,y:480,ux:722,uy:540,r:58,l:'Smith',npc:1,nx:788,ny:556},{id:'chapel',x:227,y:1130,ux:227,uy:1200,r:56,l:'Chapel',npc:2,nx:288,ny:1206},
- {id:'yard',x:742,y:1072,ux:735,uy:1104,r:66,l:'Train',npc:3,nx:738,ny:1062},{id:'guard',x:596,y:236,ux:548,uy:262,r:46,l:'Talk',npc:4,nx:586,ny:262},{id:'beggar',x:655,y:835,ux:628,uy:826,r:46,l:'Talk',npc:5,nx:655,ny:838},{id:'well',x:506,y:740,ux:506,uy:812,r:50,l:'Well'},{id:'gate',x:500,y:1400,ux:500,uy:1306,r:50,l:'Gate'},{id:'tam',x:880,y:540,ux:850,uy:552,r:50,l:'Talk',npc:7,nx:896,ny:556},{id:'wren2',x:944,y:772,ux:912,uy:778,r:40,l:'Talk',npc:21,nx:946,ny:778},{id:'widow',x:884,y:740,ux:838,uy:748,r:54,l:'Talk',npc:10,nx:884,ny:752},{id:'thieves',x:372,y:730,ux:372,uy:790,r:58,l:'Talk',duo:[['thief','m',344,744,2],['thief','f',402,748,1]]}],
+ {id:'yard',x:742,y:1072,ux:735,uy:1104,r:66,l:'Train',npc:3,nx:738,ny:1062},{id:'guard',x:596,y:236,ux:548,uy:262,r:46,l:'Talk',npc:4,nx:586,ny:262},{id:'beggar',x:655,y:835,ux:628,uy:826,r:46,l:'Talk',npc:5,nx:655,ny:838},{id:'well',x:506,y:740,ux:506,uy:812,r:50,l:'Well'},{id:'gate',x:500,y:1400,ux:500,uy:1286,r:50,l:'Gate'},{id:'tam',x:880,y:540,ux:850,uy:552,r:50,l:'Talk',npc:7,nx:896,ny:556},{id:'wren2',x:944,y:772,ux:912,uy:778,r:40,l:'Talk',npc:21,nx:946,ny:778},{id:'widow',x:884,y:740,ux:838,uy:748,r:54,l:'Talk',npc:10,nx:884,ny:752},{id:'thieves',x:372,y:730,ux:372,uy:790,r:58,l:'Talk',duo:[['thief','m',344,744,2],['thief','f',402,748,1]]}],
  cave:[{id:'crate',x:350,y:1140,ux:294,uy:1152,r:54,l:'Open'},{id:'altar',x:817,y:1040,ux:815,uy:1112,r:58,l:'Altar'},{id:'ember',x:216,y:1060,ux:262,uy:1096,r:44,l:'Rest'},{id:'throne',x:512,y:200,ux:512,uy:302,r:44,l:'Throne'},{id:'bloods',x:815,y:1165,ux:815,uy:1176,r:34,l:'Free',duo:[['blood','m',752,1152],['blood','f',872,1140]]}]};
 let things=THINGS.plains;
 const MAPS={chapel:{n:'The Chapel of Emberfall',img:'chapel',bg:'bg_chapel.webp',tune:'crypt',lv:4,dark:.52,noember:0,L:[[128,325,130,.95,1],[902,325,130,.95,1],[425,365,130,.95,1],[518,320,150,.95,1],[610,365,130,.95,1],[362,1310,150,.95,1],[660,1310,150,.95,1],[512,500,240,.55],[60,900,80,.8],[965,900,80,.8],[80,1290,80,.8],[950,1290,80,.8]],glow:[[518,330,150,.2],[362,1310,70,.16],[660,1310,70,.16]]},
@@ -519,7 +519,10 @@ const MAPS={chapel:{n:'The Chapel of Emberfall',img:'chapel',bg:'bg_chapel.webp'
 const PROPS=()=>({road:[...(F('qmtdone')?[[0,206,262,.5],[1,424,262,.46]]:[]),...(F('goods')?[]:[[1,700,1340,.5],[1,772,1352,.46]])],
  village:[[2,512,1262,.56],[3,566,1256,.5]],pass:[[6,516,1318,.62]],
  swamp:[[5,958,790,.5],...[[934,704],[990,842],[902,838],[994,712]].slice(0,Math.min(4,S.dpaid||0)).map(q=>[4,q[0],q[1],.42]),...(F('father')?[[4,836,1130,.46]]:[])]}[S.map]||[]);
-const HERE={beggar:()=>keeper()!==5,tam:()=>F('tam'),aldric:()=>!!S.dead.fallen,wren:()=>!F('qddone'),wren2:()=>F('qddone'),father:()=>F('qd')&&!F('father'),goods:()=>!F('goods')},fill=()=>{if(S.intro&&S.map==='plains'){things=[{id:'capt',x:392,y:1196,ux:420,uy:1212,r:70,l:'Kneel'}];return}things=THINGS[S.map].filter(t=>(!t.duo||!S.flags[t.id])&&(!HERE[t.id]||HERE[t.id]())&&!(t.find&&F(t.id)));for(const t of things)if(t.id==='bar')t.npc=keeper()};
+const HERE={beggar:()=>keeper()!==5,tam:()=>F('tam'),aldric:()=>!!S.dead.fallen,wren:()=>!F('qddone'),wren2:()=>F('qddone'),father:()=>F('qd')&&!F('father'),goods:()=>!F('goods')},fill=()=>{fill0();solid()},fill0=()=>{if(S.intro&&S.map==='plains'){things=[{id:'capt',x:392,y:1196,ux:420,uy:1212,r:70,l:'Kneel'}];return}things=THINGS[S.map].filter(t=>(!t.duo||!S.flags[t.id])&&(!HERE[t.id]||HERE[t.id]())&&!(t.find&&F(t.id)));for(const t of things)if(t.id==='bar')t.npc=keeper()};
+const PSOLID=[[50,13],[38,13],[20,8],[20,8],[0,0],[30,13],[42,13]];
+function solid(){grid=GRIDS[S.map].slice();const hit=(x,y,a,b)=>{for(let q=(y-b)/CS|0;q<=(y+b)/CS;q++)for(let p=(x-a)/CS|0;p<=(x+a)/CS;p++){const X=p*CS+4,Y=q*CS+4;if(((X-x)/a)**2+((Y-y)/b)**2>1||Math.hypot(X-S.x,Y-S.y)<18||things.some(t=>Math.hypot(X-t.ux,Y-t.uy)<16))continue;if(p>=0&&q>=0&&p<GW&&q<GH)grid[q*GW+p]=0}};
+ for(const t of things){if(t.npc!=null&&t.nx)hit(t.nx,t.ny-4,17,8);if(t.id==='father'||t.id==='capt')hit(t.x,t.ny||t.y,20,9)}if(!S.intro)for(const[i,x,y]of PROPS())if(PSOLID[i][0])hit(x,y-8,...PSOLID[i])}
 function setMap(m){trail=[];S.map=m;grid=GRIDS[m];fill();path=goal=null;near=undefined;embers=[];spawn()}
 async function travel(m,x,y,dir){await hold(async()=>{const f=$('#fade');f.style.opacity=1;await sleep(340);setMap(m);S.x=x;S.y=y;S.dir=dir;cam.x=x;cam.y=y;if(m==='town'&&!S.flags.town){S.flags.town=1;S.home='town'}save();title(MAPS[m].n);if(MAPS[m].lv>S.lvl)toast('This is a hard place below level '+MAPS[m].lv+'.',3200);f.style.opacity=0;await sleep(200)})}
 let tiT;const title=t=>{const e=$('#area');e.textContent=t;e.style.opacity=1;clearTimeout(tiT);tiT=setTimeout(()=>e.style.opacity=0,2200)};
@@ -529,6 +532,8 @@ function route(x,y){const s=nearestFree(S.x,S.y),t=nearestFree(x,y);if(!s||!t)re
   if(from[st]<0)return null;const p=[];for(let c=st;c!==en;c=from[c])p.push(c);p.push(en);const pts=p.map(c=>[(c%GW)*CS+4,(c/GW|0)*CS+4]),out=[];let cur=[S.x,S.y],i=0;
   while(i<pts.length){let j=Math.min(pts.length-1,i+40);for(;j>i;j--)if(clear(cur,pts[j]))break;out.push(cur=pts[j]);i=j+1}return out}
 function clear(a,b){const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4);for(let i=1;i<=n;i++)if(!free(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true}
+// move, and if something is in the way slide round it, looking a bit further to each side every time
+function glide(o,vx,vy,d){if(step(o,vx*d,vy*d))return true;const X=Math.abs(vx)>.35?Math.sign(vx)*8:0,Y=Math.abs(vy)>.35?Math.sign(vy)*8:0;for(const a of[8,16,24,32,40,48])for(const k of[1,-1]){const hx=Y&&!X||Math.abs(vy)>Math.abs(vx),sx=hx?k:0,sy=hx?0:k;if(free(o.x+sx*a+(hx?0:X),o.y+sy*a+(hx?Y:0))&&free(o.x+sx*Math.min(a,8),o.y+sy*Math.min(a,8))&&step(o,sx*d*.8,sy*d*.8))return true}return false}
 function step(o,dx,dy){let m=false;if(free(o.x+dx,o.y)){o.x+=dx;m=dx!==0}if(free(o.x,o.y+dy)){o.y+=dy;m=m||dy!==0}return m}
 const keys={},pad={x:0,y:0};
 const look2={x:0,y:0};
@@ -537,7 +542,7 @@ function world(dt){
   if(vx||vy){path=null;goal=null}
   else if(path&&path.length){const p=path[0],dx=p[0]-S.x,dy=p[1]-S.y,q=Math.hypot(dx,dy);if(q<sp*dt+1){S.x=p[0];S.y=p[1];path.shift();moving=true;if(!path.length){path=null;const g=goal;goal=null;if(g&&g.a){look();if(near===g.a)return void doAct()}}}else{vx=dx/q;vy=dy/q}}
   const l=Math.hypot(vx,vy);
-  if(l){vx/=l;vy/=l;moving=step(S,vx*sp*dt,vy*sp*dt)||[1,-1].some(k=>{for(const a of[8,16,24]){const X=S.x+(vy?k*a:Math.sign(vx)*8),Y=S.y+(vx?k*a:Math.sign(vy)*8);if(free(X,Y))return step(S,vy?k*sp*dt*.7:0,vx?k*sp*dt*.7:0)}return false});S.dir=Math.abs(vx)>Math.abs(vy)*.9?(vx<0?1:2):(vy<0?3:0);if(!moving&&path){path=null;goal=null}}
+  if(l){vx/=l;vy/=l;moving=glide(S,vx,vy,sp*dt);S.dir=Math.abs(vx)>Math.abs(vy)*.9?(vx<0?1:2):(vy<0?3:0);if(!moving&&path){path=null;goal=null}}
   walk+=Math.hypot(S.x-x0,S.y-y0)/29;{const k=Math.min(1,dt*2.6);look2.x+=((S.x-x0)/dt*.3-look2.x)*k;look2.y+=((S.y-y0)/dt*.3-look2.y)*k}
   if(!moving)walk=1;else{const q=trail[trail.length-1];if(!q||Math.hypot(q.x-S.x,q.y-S.y)>=6){trail.push({x:S.x,y:S.y,d:S.dir});if(trail.length>60)trail.shift()}const w=walk|0;if(w!==stepN&&w%2===0){stepN=w;if(!sneak)sfx.step()}}
   for(const f of foes){
@@ -550,9 +555,9 @@ function world(dt){
       else if(!f.calm&&f.seen&&!sneak&&q<128){f.st='hunt';f.bang=1;sfx.growl()}
       const a=f.tx-f.x,b=f.ty-f.y,c=Math.hypot(a,b);if(c<6){f.wait-=dt;if(f.wait<0){f.wait=1+Math.random()*2.5;const t=nearestFree(f.hx+R(f.r*2)-f.r,f.hy+R(f.r*2)-f.r);f.tx=t[0]*CS+4;f.ty=t[1]*CS+4}}else{mx=a/c;my=b/c;sp=44}}
     f.bang=Math.max(0,(f.bang||0)-dt);f.go=0;
-    if(sp){f.dir=Math.abs(mx)>Math.abs(my)*.8?(mx<0?1:2):(my<0?3:0);if(step(f,mx*sp*dt,my*sp*dt)){f.go=1;f.step+=dt*sp/24}else if(f.st==='roam'){f.tx=f.x;f.ty=f.y}}
+    if(sp){f.dir=Math.abs(mx)>Math.abs(my)*.8?(mx<0?1:2):(my<0?3:0);if(f.st==='hunt'?glide(f,mx,my,sp*dt):step(f,mx*sp*dt,my*sp*dt)){f.go=1;f.step+=dt*sp/24}else if(f.st==='roam'){f.tx=f.x;f.ty=f.y}}
   }
-  if(S.map==='plains'&&!S.intro){if(S.y>1502&&S.x>370&&S.x<560)return void travel('road',480,46,0);if(S.y<16)return void travel('pass',512,1494,3);if(S.x<14)return void travel('swamp',996,766,1);if(S.x>1012)return void travel('village',30,768,2)}
+  if(S.map==='plains'&&!S.intro){if(S.y>1502)return void travel('road',480,46,0);if(S.y<16)return void travel('pass',512,1494,3);if(S.x<14)return void travel('swamp',996,766,1);if(S.x>1012)return void travel('village',30,768,2)}
   if(S.map==='road'){if(S.y<16)return void travel('plains',460,1462,3);if(S.y>1518)return void travel('town',514,262,0)}
   if(S.map==='pass'&&S.y>1520)return void travel('plains',845,40,0);
   if(S.map==='chapel'&&S.y>1500)return void travel('village',545,404,0);
@@ -650,7 +655,7 @@ async function intro(){
 function introTick(){
   if(S.map==='home'){if(S.y>1156)return void hold(async()=>{path=null;await TOWN.hdoor();if(S.map==='home'){S.y=1096;S.dir=3}});if(!I0.moved&&Math.hypot(S.x-372,S.y-850)>50){I0.moved=1;tip(F('hchest')?'The door is at the bottom of the room.':'He forgot his lantern. It is in the chest by the wall.<br>The big button lights up when you are close to something.')}return}
   if(S.map!=='plains')return;const q=Math.hypot(S.x-HOOD[0],S.y-HOOD[1]);
-  if(S.y<846&&S.x<580){S.y=852;path=null;toast('The captain went south.')}if(S.x>930){S.x=926;path=null;toast('The captain went south.')}if(S.y>1320){S.y=1316;path=null;toast('There is a light back there, by the camp.')}
+  {const w=S.y>1320?'There is a light back there, by the camp.':S.y<846&&S.x<580||S.x>930||S.y<770||S.y>1240&&S.x>600?'The captain went south.':'';if(w){path=null;if(I0.ok){S.x=I0.ok[0];S.y=I0.ok[1]}toast(w)}else I0.ok=[S.x,S.y]}
   if(S.intro!==2)return;
   const past=S.y>930; // the plains are wide open, so any way round them has to count
   if(!I0.seen&&(q<345||past))return void hold(async()=>{I0.seen=1;I0.cam=[HOOD[0]+60,HOOD[1]+20];await sleep(900);await tell('Three people on the road, and a red lantern. Two of them wear hoods.');await tell('The third is Sela, the weaver. She sold you those boots. They have her by the arms.');await tell('"One a month, that is the deal. Did she count you twice as well?" one of them says, and laughs.','A hooded man');I0.cam=null;introUI();if(!sneak)$('#sneak').click();tip('You have nothing to fight with, so you keep low. Go around them to the south.<br>The <b>Sneak</b> button does this any time.')});
@@ -1087,7 +1092,7 @@ $('#sneak').onclick=()=>{if(sneak&&S.intro===2&&I0.seen){tip('Keep low until you
 $('#bLog').onclick=()=>{if(mode==='world'&&!busy)hold(logSheet)};
 $('#bGear').onclick=()=>{if(mode==='world'&&!busy)hold(gearSheet)};
 /* ---------- menus ---------- */
-const VERSION='V.023';$('#ver').textContent=VERSION;
+const VERSION='V.024';$('#ver').textContent=VERSION;
 const applySet=()=>{try{localStorage.setItem('hk-set',JSON.stringify(SET))}catch(e){}if(AU){const t=AU.c.currentTime;AU.mus.gain.setTargetAtTime(volM(),t,.04);AU.fx.gain.setTargetAtTime(volS(),t,.04)}$('#pad').style.visibility=SET.pad?'':'hidden'};
 const sheet=(title,body,back)=>new Promise(res=>{const m=$('#menu');m.className='';m.innerHTML='<div class="sheet" role="dialog" aria-label="'+title+'"><h2>'+title+'</h2>'+body+'<button class="opt pri" data-x="" style="margin-top:20px"><b>'+(back||'Back')+'</b></button></div>';m.onclick=e=>{const b=e.target.closest('[data-x]');if(b||e.target===m){m.className='hide';m.innerHTML='';sfx.tick();res(b?b.dataset.x:'')}};m.querySelector('.sheet').scrollTop=0});
 const seg=(k,o)=>'<div class="seg" data-k="'+k+'">'+o.map(a=>'<button data-v="'+a[1]+'" aria-pressed="'+(SET[k]===a[1])+'">'+a[0]+'</button>').join('')+'</div>';
