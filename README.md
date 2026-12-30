@@ -1,6 +1,6 @@
 # Hollowkeep
 
-**Version V.019** (set in `src/index.src.html`, goes up by one with every update)
+**Version V.020** (set in `src/index.src.html`, goes up by one with every update)
 
 A dark medieval RPG that runs in the browser, on a phone or a computer. Walk a pixel art world, see monsters
 before you fight them, and let a d20 decide everything: every attack, lock, sneak and search.
@@ -12,7 +12,7 @@ No installs and no build tools needed. Open `index.html` in a browser.
 ## What's in the game
 
 - **Ten areas:** the Ashen Plains, the South Road, Emberfall, the Drowned Fen, the Broken Pass, Cinderwick, the Last Candle Inn, the Hanging Wood, the crypt, and the Butcher's Hole with the first boss, Gorran.
-- **Ten quests** with clues to find in any order, and an ending you choose.
+- **Fourteen quests** with clues to find in any order, and an ending you choose.
 - **Turn-based fights** with moves, HP and MP. New moves come from leveling up, trainers and bosses.
 - **Dice trinkets:** pebbles, Bone Dice, coins and Hex Dolls can fix a bad roll, one for each roll, and then they are gone. Buy or find them.
 - **Builds:** 2 stat points and 1 skill point per hero every level, three skill paths for each hero, and six moves to pick for each fight.
